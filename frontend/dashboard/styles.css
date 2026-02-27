@@ -1,0 +1,5 @@
+.dashboard { font-family: system-ui, sans-serif; padding: 2rem; }
+.header { margin-bottom: 2rem; }
+.user-info { color: #6b7280; margin-top: 0.5rem; }
+.logout { color: #eab308; text-decoration: none; }
+.placeholder { color: #9ca3af; }

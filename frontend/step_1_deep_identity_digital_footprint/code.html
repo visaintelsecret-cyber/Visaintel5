@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Visa Portal - Deep Identity Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffc105",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#231e0f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .form-input:focus { border-color: #ffc105 ! intolerance; ring-color: #ffc105; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<!-- Header Component -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-4 md:px-10 py-4 mb-6">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-4xl">account_balance</span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-xl font-black leading-tight tracking-tight uppercase italic">Consular Authority</h2>
+<p class="text-[10px] font-bold tracking-widest text-primary uppercase">Secure Intake Terminal</p>
+</div>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 px-8">
+<nav class="flex items-center gap-6">
+<a class="text-primary text-xs font-bold uppercase tracking-widest border-b-2 border-primary pb-1" href="#">01 Identity</a>
+<a class="text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors" href="#">02 Travel</a>
+<a class="text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors" href="#">03 Documents</a>
+</nav>
+</div>
+<div class="flex gap-3">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">translate</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">help_outline</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="Official applicant profile portrait headshot" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMWxK_-UV2qiDaPEzm58PXp81FnBdov1WFCqMeGIX-0J7ZXGKjgeC9ORwJmjnrG-vLdQVgRtEO8LEgmV1Ly33w65vFosOA37gZsXuX_0vjailHVw35nuRjqTZG--Lo6VE0VmVK9MmtOiiUWI9bc39Ydle7zQL3g13tOtdEOsv6LVuSxExoeM4LbtsuucubSIMx2s52LMzLB1R1eUIDeG6Q1eMu_hsVNLTggaI-zVM1FGMGbRMY7Z_69j4juvUaCTji_w1V1qGe1vZB");'></div>
+</div>
+</header>
+<!-- Progress Section -->
+<div class="flex flex-col gap-3 p-4 bg-white dark:bg-slate-900/50 rounded-xl border border-primary/10 shadow-sm mb-6">
+<div class="flex gap-6 justify-between items-end">
+<div class="flex flex-col">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest">Current Module</p>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-black italic">STEP 01: DEEP IDENTITY &amp; PROFILE</h3>
+</div>
+<p class="text-primary text-sm font-black italic">25.00% COMPLETED</p>
+</div>
+<div class="rounded-full bg-slate-100 dark:bg-slate-800 h-3 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 25%;"></div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-[11px] font-medium leading-normal flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+                        EMBASSY-GRADED BIOMETRIC ALIGNMENT IN PROGRESS
+                    </p>
+</div>
+<!-- Form Section -->
+<div class="space-y-8 pb-20">
+<!-- Identification Details -->
+<section class="bg-white dark:bg-slate-900/30 p-6 rounded-xl border border-primary/10">
+<div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+<span class="material-symbols-outlined text-primary">badge</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold tracking-tight">Personal Identification</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Full Name (Latin Script)</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium" placeholder="As shown in passport MRZ" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Full Name (Native Script)</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium" placeholder="Use local keyboard/characters" type="text"/>
+</label>
+<label class="flex flex-col gap-2 md:col-span-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Alias / Other Names used</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium" placeholder="Maiden names, religious names, pseudonyms" type="text"/>
+</label>
+</div>
+</section>
+<!-- Birth & Status -->
+<section class="bg-white dark:bg-slate-900/30 p-6 rounded-xl border border-primary/10">
+<div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+<span class="material-symbols-outlined text-primary">event_note</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold tracking-tight">Birth &amp; Legal Status</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Date of Birth</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium" type="date"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Place of Birth (City)</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium" placeholder="E.g. Berlin" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Country of Birth</span>
+<select class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium">
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Germany</option>
+<option>Other...</option>
+</select>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Current Nationality</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Secondary Citizenship</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium" placeholder="If applicable" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Marital Status</span>
+<select class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-sm font-medium">
+<option>Single</option>
+<option>Married</option>
+<option>Civil Partnership</option>
+<option>Divorced</option>
+<option>Widowed</option>
+</select>
+</label>
+</div>
+</section>
+<!-- Digital Footprint Component -->
+<section class="bg-white dark:bg-slate-900/30 p-6 rounded-xl border-2 border-primary shadow-lg shadow-primary/5">
+<div class="flex items-center justify-between mb-6 border-b border-primary/20 pb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">public</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold tracking-tight uppercase italic">Digital Footprint Inventory</h2>
+</div>
+<span class="bg-primary/10 text-primary text-[10px] font-black px-2 py-1 rounded border border-primary/20">SECURITY LEVEL 4 REQUIRED</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mb-6 italic">List all social media accounts, professional platforms, and public identifiers used within the last 5 years.</p>
+<div class="space-y-4" id="social-media-container">
+<!-- Social Media Entry -->
+<div class="flex flex-wrap md:flex-nowrap gap-4 items-end animate-in fade-in slide-in-from-top-2 duration-300">
+<label class="flex flex-col gap-2 w-full md:w-1/3">
+<span class="text-slate-700 dark:text-slate-300 text-[10px] font-black uppercase tracking-widest">Platform</span>
+<select class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary h-11 px-4 text-sm font-medium">
+<option>LinkedIn</option>
+<option>X (Twitter)</option>
+<option>Facebook</option>
+<option>Instagram</option>
+<option>GitHub</option>
+<option>Other</option>
+</select>
+</label>
+<label class="flex flex-col gap-2 w-full md:flex-1">
+<span class="text-slate-700 dark:text-slate-300 text-[10px] font-black uppercase tracking-widest">Identifier / Handle</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary h-11 px-4 text-sm font-medium" placeholder="@username or profile URL" type="text"/>
+</label>
+<button class="flex size-11 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<!-- Second Entry Example -->
+<div class="flex flex-wrap md:flex-nowrap gap-4 items-end">
+<label class="flex flex-col gap-2 w-full md:w-1/3">
+<span class="text-slate-700 dark:text-slate-300 text-[10px] font-black uppercase tracking-widest">Platform</span>
+<select class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary h-11 px-4 text-sm font-medium">
+<option selected="">GitHub</option>
+<option>X (Twitter)</option>
+<option>Facebook</option>
+<option>LinkedIn</option>
+</select>
+</label>
+<label class="flex flex-col gap-2 w-full md:flex-1">
+<span class="text-slate-700 dark:text-slate-300 text-[10px] font-black uppercase tracking-widest">Identifier / Handle</span>
+<input class="w-full rounded-lg border-primary/20 bg-background-light dark:bg-slate-800 focus:border-primary h-11 px-4 text-sm font-medium" placeholder="@username or profile URL" type="text"/>
+</label>
+<button class="flex size-11 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</div>
+<div class="mt-6 flex justify-start">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg font-bold text-xs uppercase tracking-widest transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                                Add Platform
+                            </button>
+</div>
+</section>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-10 border-t border-primary/10">
+<button class="px-8 py-3 bg-slate-100 dark:bg-slate-800 text-slate-500 font-black uppercase tracking-widest rounded-lg text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                            Save Draft
+                        </button>
+<button class="px-10 py-3 bg-primary text-slate-900 font-black uppercase tracking-widest rounded-lg text-sm shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-3">
+                            Confirm and Next Step
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Footer Fine Print -->
+<footer class="py-10 text-center border-t border-primary/10 mt-10">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-2">Legal Disclaimer</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                        By submitting this form, you certify under penalty of perjury that the information provided is true and correct. 
+                        Information will be cross-referenced with international biometric databases and Interpol datasets. 
+                        False statements lead to permanent debarment.
+                    </p>
+<div class="mt-6 flex justify-center gap-4 grayscale opacity-50">
+<div class="h-8 w-20 bg-slate-200 dark:bg-slate-800 rounded flex items-center justify-center text-[10px] font-bold text-slate-400 uppercase italic">ICAO-VDS</div>
+<div class="h-8 w-20 bg-slate-200 dark:bg-slate-800 rounded flex items-center justify-center text-[10px] font-bold text-slate-400 uppercase italic">TRUST-SEC</div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</div>
+</body></html>

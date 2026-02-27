@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institutional Gateway — Visaintel Risk Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="brand">
+          <h1 class="brand-name">Visaintel</h1>
+          <p class="brand-tagline">Risk Intelligence Platform</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span class="status-text">System status: Operational</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="login-card">
+        <h2 class="login-title">Institutional Gateway</h2>
+
+        <form class="login-form" id="loginForm">
+          <div class="form-group">
+            <label for="institutionalId" class="form-label">INSTITUTIONAL ID</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="institutionalId"
+                name="email"
+                class="form-input"
+                placeholder="e.g. officer@agency.gov"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="password" class="form-label">ACCESS PASSWORD</label>
+              <a href="#" class="reset-link">RESET CREDENTIALS</a>
+            </div>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                placeholder="••••••••••"
+                autocomplete="current-password"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="mfa-notice">
+            <span class="mfa-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </span>
+            <div class="mfa-content">
+              <strong>MFA REQUIRED</strong>
+              <p>Identity verification via physical security key or encrypted mobile token will be requested in the next step.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span>AUTHORIZE & ENTER TERMINAL</span>
+            <span class="btn-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="copyright">© 2024 Visaintel</span>
+      </div>
+      <div class="footer-center">
+        <a href="#" class="footer-link">Security Protocol</a>
+        <span class="footer-sep">·</span>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <span class="footer-sep">·</span>
+        <a href="#" class="footer-link">Compliance</a>
+      </div>
+      <div class="footer-right">
+        <span class="global-node">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          Global Node: 04-B / Secure
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

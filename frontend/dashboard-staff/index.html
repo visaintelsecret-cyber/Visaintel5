@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Command Center — Visaintel Risk Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard-staff/styles.css?v=7">
+  <link rel="stylesheet" href="/shared/float-chat.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="brand">
+          <h1 class="brand-name">Visaintel</h1>
+          <p class="brand-tagline">Staff Command Center</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#global" class="nav-tab active">Global View</a>
+        <a href="/visa-refusal-trend/" class="nav-tab">Refusal Trend</a>
+        <a href="/consular-intelligence/" class="nav-tab">Consular Intel</a>
+        <a href="/passport-intelligence/" class="nav-tab">Passport Intel</a>
+        <a href="/access-control/" class="nav-tab">Access Control</a>
+        <a href="/access-submissions/" class="nav-tab">Submissions</a>
+        <a href="#compliance" class="nav-tab">Compliance</a>
+      </nav>
+      <div class="header-search">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="search" placeholder="Search Entity, Embassy, or Case ID..." class="search-input">
+      </div>
+    </header>
+
+    <!-- Live Updates Bar -->
+    <div class="live-bar">
+      <span class="live-label">Live Updates</span>
+      <div class="live-ticker">
+        <div class="live-ticker-track">
+          <span class="live-item"><span class="live-dot"></span> Lagos (LOS): RFE Rate +12.4%</span>
+          <span class="live-item"><span class="live-dot"></span> Mumbai (BOM): Processing Lead Time -3 Days</span>
+          <span class="live-item"><span class="live-dot"></span> Shanghai (PVG): Political Sensitivity Threshold Adjusted to 'High'</span>
+          <span class="live-item"><span class="live-dot"></span> London (LHR): Strategic Approval Priority</span>
+          <span class="live-item"><span class="live-dot"></span> Lagos (LOS): RFE Rate +12.4%</span>
+          <span class="live-item"><span class="live-dot"></span> Mumbai (BOM): Processing Lead Time -3 Days</span>
+          <span class="live-item"><span class="live-dot"></span> Shanghai (PVG): Political Sensitivity Threshold Adjusted to 'High'</span>
+          <span class="live-item"><span class="live-dot"></span> London (LHR): Strategic Approval Priority</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin setup banner (admin only) -->
+    <div id="adminSetupBanner" class="admin-setup-banner" hidden>
+      <span class="admin-setup-text">Admin: Add OpenAI key in <a href="/api-config/">API Config</a>, then train AI in <a href="/ai-training/">AI Training</a> to enable live analytics.</span>
+      <button type="button" class="admin-setup-dismiss" id="adminSetupDismiss" aria-label="Dismiss">×</button>
+    </div>
+
+    <div class="dashboard-body">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="/dashboard-staff/#global" class="sidebar-item active" title="Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </a>
+          <a href="/access-control/" class="sidebar-item" title="Access Control">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </a>
+          <a href="/access-submissions/" class="sidebar-item" title="Submissions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </a>
+          <a href="/visa-refusal-trend/" class="sidebar-item" title="Refusal Trend">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </a>
+          <a href="/ai-training/" class="sidebar-item" title="AI Training">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </a>
+          <a href="/api-config/" class="sidebar-item" title="API & Keys">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </a>
+          <a href="/api-docs/" target="_blank" rel="noopener" class="sidebar-item" title="API Docs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
+          </a>
+          <a href="/consular-intelligence/" class="sidebar-item" title="Consular Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+          <a href="/passport-intelligence/" class="sidebar-item" title="Passport Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18"/><circle cx="8" cy="13" r="1.5"/><path d="M12 12h6"/><path d="M12 15h4"/></svg>
+          </a>
+        </nav>
+        <a href="/dashboard-staff/#compliance" class="sidebar-item settings" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </a>
+        <a href="/login-access/" class="sidebar-item" title="Log out" id="logoutLink">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div id="global" class="panels-grid">
+          <!-- Left Column -->
+          <div class="column-left">
+          <!-- Analyst Task Queue -->
+          <section class="panel task-queue">
+            <div class="panel-header">
+              <h2>Analyst Task Queue</h2>
+              <span class="badge badge-new" id="taskQueueBadge">—</span>
+            </div>
+            <ul class="task-list" id="taskQueueList">
+              <li class="task-item task-loading"><span class="task-meta">Loading…</span></li>
+            </ul>
+          </section>
+
+          <!-- Recent Ingestions -->
+          <section id="directory" class="panel ingestions-panel">
+            <div class="panel-header">
+              <h2>Recent Ingestions</h2>
+            </div>
+            <ul class="ingestion-list" id="ingestionList">
+              <li class="ingestion-item ingestion-loading"><span class="ingestion-desc">Loading…</span></li>
+            </ul>
+          </section>
+          </div>
+          <!-- Center Column -->
+          <div class="column-center">
+          <!-- Key Performance Indicators -->
+          <section class="panel kpi-panel">
+            <div class="kpi-grid">
+              <div class="kpi-item" data-kpi="active">
+                <span class="kpi-value" id="kpiActiveApps">—</span>
+                <span class="kpi-change positive" id="kpiActiveChange">+0</span>
+                <span class="kpi-label">Active Applications</span>
+              </div>
+              <div class="kpi-item" data-kpi="alerts">
+                <span class="kpi-value" id="kpiCriticalAlerts">—</span>
+                <span class="kpi-change negative" id="kpiAlertsChange">—</span>
+                <span class="kpi-label">Critical Alerts</span>
+              </div>
+              <div class="kpi-item highlight" data-kpi="success">
+                <span class="kpi-value" id="kpiSuccessRate">—</span>
+                <span class="kpi-grade">Elite Grade</span>
+                <span class="kpi-label">Avg Strategy Success</span>
+              </div>
+              <div class="kpi-item" data-kpi="latency">
+                <span class="kpi-value" id="kpiCase24h">—</span>
+                <span class="kpi-change" id="kpiPending">—</span>
+                <span class="kpi-label">24h Ingestions</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Global Risk Heatmap -->
+          <section id="intelligence" class="panel heatmap-panel">
+            <div class="panel-header">
+              <h2>Global Risk Heatmap</h2>
+            </div>
+            <div class="heatmap-container">
+              <div class="heatmap-placeholder">
+                <svg width="100%" height="100%" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="landGradY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffec67"/><stop offset="100%" style="stop-color:#fec200"/></linearGradient>
+                    <linearGradient id="landGradO" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fec200"/><stop offset="100%" style="stop-color:#f59e0b"/></linearGradient>
+                    <linearGradient id="landGradR" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f59e0b"/><stop offset="100%" style="stop-color:#b91c1c"/></linearGradient>
+                    <filter id="mapShadow"><feDropShadow dx="1" dy="1" stdDeviation="1" flood-opacity="0.12"/></filter>
+                  </defs>
+                  <rect width="800" height="400" fill="#313a48"/>
+                  <g class="world-map-paths"></g>
+                  <g class="risk-markers embassy-markers-dash"></g>
+                </svg>
+              </div>
+              <div class="heatmap-overlay">
+                <div class="overlay-item">
+                  <span class="overlay-label">EMEA Volatility</span>
+                  <span class="overlay-status high">High Risk</span>
+                  <div class="overlay-bar"><span class="fill high" style="width: 85%"></span></div>
+                </div>
+                <div class="overlay-item">
+                  <span class="overlay-label">APAC Throughput</span>
+                  <span class="overlay-status medium">Optimized</span>
+                  <div class="overlay-bar"><span class="fill medium" style="width: 62%"></span></div>
+                </div>
+              </div>
+              <div class="map-controls">
+                <button class="map-btn">+</button>
+                <button class="map-btn">−</button>
+                <button class="map-btn" title="Download">↓</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Real-Time Application Queues -->
+          <section id="strategy" class="panel queues-panel">
+            <div class="panel-header">
+              <h2>Real-Time Application Queues</h2>
+              <div class="panel-actions">
+                <button class="strategy-badge">97%+ Approval Strategy Active</button>
+                <button class="action-btn" id="btnExportDataset">Export Dataset</button>
+                <div class="filter-wrap" style="position:relative">
+                  <button class="action-btn" id="btnFilter">Filter</button>
+                  <div id="filterDropdown" class="filter-dropdown" hidden>
+                    <button class="filter-opt active" data-filter="">All</button>
+                    <button class="filter-opt" data-filter="intake_pending">Intake Pending</button>
+                    <button class="filter-opt" data-filter="scoring_complete">Scoring Complete</button>
+                    <button class="filter-opt" data-filter="heightened_review">Heightened Review</button>
+                    <button class="filter-opt" data-filter="outcome_logged">Outcome Logged</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="queues-table-wrap">
+              <table class="queues-table">
+                <thead>
+                  <tr>
+                    <th>Reference ID</th>
+                    <th>Applicant Entity</th>
+                    <th>Post Location</th>
+                    <th>Visa Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="queuesTableBody">
+                  <tr class="queues-loading">
+                    <td colspan="5">Loading applications…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          </div>
+          <!-- Right Column -->
+          <div class="column-right">
+          <!-- Embassy Sensitivity Ranking -->
+          <section id="compliance" class="panel embassy-panel">
+            <div class="panel-header">
+              <h2>Embassy Sensitivity Ranking</h2>
+              <span class="panel-subtitle">Institutional Volatility Index</span>
+            </div>
+            <ul class="embassy-list">
+              <li class="embassy-item">
+                <span class="embassy-rank">01</span>
+                <div class="embassy-info">
+                  <span class="embassy-name">Lagos, Nigeria (LOS)</span>
+                  <span class="embassy-level extreme">Extreme Volatility</span>
+                </div>
+                <span class="embassy-score">9.2</span>
+                <span class="trend up">↑</span>
+              </li>
+              <li class="embassy-item">
+                <span class="embassy-rank">02</span>
+                <div class="embassy-info">
+                  <span class="embassy-name">Mumbai, India (BOM)</span>
+                  <span class="embassy-level moderate">Moderate Friction</span>
+                </div>
+                <span class="embassy-score">7.4</span>
+                <span class="trend up">↑</span>
+              </li>
+              <li class="embassy-item">
+                <span class="embassy-rank">03</span>
+                <div class="embassy-info">
+                  <span class="embassy-name">Shanghai, China (PVG)</span>
+                  <span class="embassy-level strategic">Strategic Monitoring</span>
+                </div>
+                <span class="embassy-score">6.1</span>
+                <span class="trend down">↓</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- High-Risk Clusters -->
+          <section class="panel clusters-panel">
+            <div class="panel-header">
+              <h2>High-Risk Clusters</h2>
+              <span class="panel-subtitle">Increasing refusal rates by location</span>
+            </div>
+            <ul class="cluster-list">
+              <li class="cluster-item cluster-critical">
+                <span class="cluster-name">New Delhi Embassy</span>
+                <span class="cluster-tag critical">+15% Refusal</span>
+                <p class="cluster-desc">Shift detected in F1 Student visas. Previous 3.2% vs Current 18.5%.</p>
+              </li>
+              <li class="cluster-item cluster-warning">
+                <span class="cluster-name">London (Tier 2)</span>
+                <span class="cluster-tag warning">+8% Review</span>
+                <p class="cluster-desc">Increase in additional information requests for fintech sponsors.</p>
+              </li>
+              <li class="cluster-item cluster-normal">
+                <span class="cluster-name">Toronto (PR)</span>
+                <span class="cluster-tag normal">Normalizing</span>
+                <p class="cluster-desc">Backlog clearing. Processing speed improved by 12% over 10 days.</p>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Executive Intelligence -->
+          <section class="panel exec-panel">
+            <div class="panel-header">
+              <h2><span class="exec-icon">💡</span> Executive Intelligence</h2>
+            </div>
+            <div class="exec-content">
+              <div class="exec-text">
+                <p>Consular posts in the Schengen Zone are currently reporting a <strong>14% decrease</strong> in wait times for L-class petitions. Recommended: Shift non-urgent tech-transfer intakes to regional EU centers.</p>
+                <button class="exec-btn">View Strategic Memo</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Priority Actions -->
+          <section id="vault" class="panel priority-panel">
+            <h3>Priority Actions</h3>
+            <label class="priority-item"><input type="checkbox"> Approve PVG Route Override</label>
+            <label class="priority-item"><input type="checkbox"> Escalate RFE-882 to Legal</label>
+            <label class="priority-item"><input type="checkbox" checked> Sync BOM Consular Feed</label>
+          </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <span class="footer-status">
+        <span class="status-dot"></span>
+        Node: Secure v4.8.22-PRO
+      </span>
+    </footer>
+  </div>
+
+  <script src="/shared/float-chat.js"></script>
+  <script src="/shared/live-updates.js"></script>
+  <script src="/shared/admin-nav.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="/consular-intelligence/map-init.js"></script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+/**
+ * Passport Intelligence — Global Mobility Command
+ * Dark header, orange accent, white/light content cards
+ */
+
+:root {
+  --pi-header: #1e293b;
+  --pi-header-text: #f8fafc;
+  --pi-accent: #eab308;
+  --pi-accent-hover: #ca9a04;
+  --pi-bg: #f8fafc;
+  --pi-card: #ffffff;
+  --pi-border: #e2e8f0;
+  --pi-green: #16a34a;
+  --pi-yellow: #eab308;
+  --pi-red: #dc2626;
+}
+
+/* Header & Live bar — Use standard dashboard-staff styles (white header, yellow accent, dark live bar) */
+
+/* Sidebar — Yellow active state to match dashboard accent */
+.passport-intel .sidebar-item.active {
+  background: var(--pi-accent);
+  color: #0f172a;
+}
+
+/* Main content */
+.passport-main {
+  background: var(--pi-bg);
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+/* Metrics row — Dark strip with darker card containers (matches reference) */
+.passport-metrics-strip {
+  background: #0f172a;
+  padding: 1rem 1.5rem;
+  margin: 0 -1.25rem 1.5rem -1.25rem;
+}
+
+.passport-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.passport-metrics-strip .metric-card {
+  background: rgba(30,41,59,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.passport-metrics-strip .metric-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: rgba(248,250,252,0.6);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.passport-metrics-strip .metric-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--pi-header-text);
+}
+
+.passport-metrics-strip .metric-value small {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: rgba(248,250,252,0.6);
+}
+
+.passport-metrics-strip .metric-change.positive {
+  color: var(--pi-green);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.passport-metrics-strip .metric-icon.warning {
+  color: var(--pi-yellow);
+  font-size: 1.125rem;
+}
+
+.passport-metrics-strip .metric-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.passport-metrics-strip .metric-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--pi-yellow);
+  border-radius: 3px;
+}
+
+.passport-metrics-strip .metric-trend {
+  color: var(--pi-green);
+  font-size: 1rem;
+}
+
+/* Light metric cards (fallback for non-strip) */
+.metric-card {
+  background: var(--pi-card);
+  border: 1px solid var(--pi-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.metric-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.metric-value small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.metric-change.positive {
+  color: var(--pi-green);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.metric-icon.warning {
+  color: var(--pi-yellow);
+  font-size: 1.25rem;
+}
+
+.metric-bar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--pi-yellow);
+  border-radius: 3px;
+}
+
+.metric-trend {
+  color: var(--pi-green);
+  font-size: 1rem;
+}
+
+/* Content grid */
+.passport-content-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 340px;
+  gap: 1.5rem;
+  min-height: 0;
+}
+
+@media (max-width: 1200px) {
+  .passport-content-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .passport-content-grid {
+    grid-template-columns: 1fr;
+  }
+  .passport-metrics-row,
+  .passport-metrics-strip .passport-metrics-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .passport-main {
+    padding: 1rem;
+  }
+  .passport-metrics-strip {
+    padding: 0.75rem 1rem;
+    margin: 0 -1rem 1.25rem -1rem;
+  }
+  .passport-metrics-row,
+  .passport-metrics-strip .passport-metrics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards */
+.passport-card {
+  background: var(--pi-card);
+  border: 1px solid var(--pi-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  margin-bottom: 1rem;
+}
+
+.passport-card:last-child {
+  margin-bottom: 0;
+}
+
+.card-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.card-title-alert::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--pi-red);
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Origin passport */
+.origin-select-wrap {
+  margin-bottom: 0.5rem;
+}
+
+.origin-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--pi-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.origin-rank-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid var(--pi-border);
+}
+
+.origin-rank-flag {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.origin-rank {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Corridor list */
+.corridor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.corridor-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.875rem;
+  color: #0f172a;
+}
+
+.corridor-list li:last-child {
+  border-bottom: none;
+}
+
+.corridor-flag {
+  margin-right: 0.5rem;
+}
+
+.match-badge {
+  float: right;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--pi-green);
+  background: rgba(22,163,74,0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.view-all-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pi-accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.view-all-link:hover {
+  color: var(--pi-accent-hover);
+}
+
+/* Alert list */
+.alert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.alert-list li {
+  padding: 0.5rem 0;
+  font-size: 0.8125rem;
+  color: #475569;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.alert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+}
+
+.alert-dot.red { background: var(--pi-red); }
+.alert-dot.yellow { background: var(--pi-yellow); }
+.alert-dot.green { background: var(--pi-green); }
+
+/* Opportunity grid */
+.grid-card {
+  margin-bottom: 1rem;
+}
+
+.grid-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.grid-filters .filter-select {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  border: 1px solid var(--pi-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.opportunity-table-wrap {
+  overflow-x: auto;
+}
+
+.opportunity-table {
+  width: 100%;
+  font-size: 0.8125rem;
+  border-collapse: collapse;
+}
+
+.opportunity-table th,
+.opportunity-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.opportunity-table th {
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.6875rem;
+}
+
+.opportunity-table td {
+  color: #0f172a;
+}
+
+.rate-bar {
+  display: inline-block;
+  height: 6px;
+  border-radius: 3px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.rate-bar.high { background: var(--pi-green); }
+.rate-bar.mid { background: var(--pi-yellow); }
+.rate-bar.low { background: var(--pi-red); }
+
+.trend-up { color: var(--pi-green); }
+.trend-down { color: var(--pi-red); }
+.trend-stable { color: #64748b; }
+
+.grid-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.pagination-info {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.page-num {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  border-radius: 4px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.page-num:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.page-num.active {
+  background: var(--pi-yellow);
+  color: #0f172a;
+}
+
+.page-ellipsis {
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Map placeholder & interactive map */
+.map-card {
+  min-height: 280px;
+}
+
+.map-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.map-placeholder {
+  background: #f1f5f9;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-placeholder.map-with-bg {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 50%, #94a3b8 100%);
+  background-image:
+    linear-gradient(rgba(148,163,184,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: #e2e8f0;
+}
+
+.map-placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.map-placeholder-icon {
+  color: var(--pi-yellow);
+}
+
+.map-placeholder-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.btn-init-map {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: #1e293b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-init-map:hover {
+  background: #334155;
+}
+
+/* Leaflet map overrides */
+.corridor-map {
+  width: 100%;
+  height: 260px;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.corridor-map.leaflet-container {
+  font-family: inherit;
+}
+
+.corridor-origin-marker,
+.corridor-target-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.marker-dot.origin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 3px solid var(--pi-yellow);
+  display: block;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.marker-dot.target {
+  padding: 2px 6px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.marker-dot.target.rate-up { background: #16a34a; color: #fff; }
+.marker-dot.target.rate-stable { background: #eab308; color: #0f172a; }
+.marker-dot.target.rate-down { background: #dc2626; color: #fff; }
+
+.map-error {
+  padding: 2rem;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+/* AI Advisor card — Dark header, white chat area, yellow user bubbles */
+.advisor-card {
+  background: var(--pi-card);
+  border-color: var(--pi-border);
+  overflow: hidden;
+}
+
+.advisor-header {
+  background: #1e293b;
+  padding: 1rem 1.25rem;
+  margin: -1.25rem -1.25rem 1rem -1.25rem;
+}
+
+.advisor-header-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.advisor-icon {
+  color: var(--pi-yellow);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.advisor-card .advisor-header .card-title {
+  color: #f8fafc;
+  margin-bottom: 0.25rem;
+}
+
+.advisor-subtitle {
+  font-size: 0.75rem;
+  color: var(--pi-yellow);
+  margin: 0;
+}
+
+.advisor-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.chat-msg {
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.chat-msg.advisor {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-left: 3px solid #94a3b8;
+}
+
+.chat-msg.user {
+  background: var(--pi-yellow);
+  color: #0f172a;
+  margin-left: 1rem;
+}
+
+.advisor-input-wrap {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.advisor-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  border: 1px solid var(--pi-border);
+  border-radius: 6px;
+  background: #fff;
+  color: #0f172a;
+}
+
+.advisor-input::placeholder {
+  color: #64748b;
+}
+
+.btn-send {
+  padding: 0.5rem 1rem;
+  background: var(--pi-yellow);
+  color: #0f172a;
+  border: none;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-send:hover {
+  background: var(--pi-accent-hover);
+}
+
+.advisor-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-advisor {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background: #fff;
+  color: #64748b;
+  border: 1px solid var(--pi-border);
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn-advisor:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* Briefing card — Light creamy yellow */
+.briefing-card {
+  background: #fefce8;
+  border: 1px solid #fef08a;
+}
+
+.briefing-desc {
+  font-size: 0.8125rem;
+  color: #475569;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.btn-generate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #1e293b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn-generate:hover {
+  background: #334155;
+}
+

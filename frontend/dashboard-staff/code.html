@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Staff Command Center | Institutional Immigration Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFD700",
+                        "primary-dark": "#B8860B",
+                        "background-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .data-density-sm { font-size: 0.7rem; line-height: 1rem; }
+        .data-density-base { font-size: 0.8125rem; line-height: 1.125rem; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+        .ticker-animation { white-space: nowrap; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex items-center justify-between px-4 z-50">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="size-7 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-900 text-lg font-bold">account_balance</span>
+</div>
+<h1 class="text-sm font-bold tracking-tight uppercase">Staff Command Center</h1>
+</div>
+<nav class="hidden lg:flex items-center gap-1">
+<a class="px-3 py-1.5 text-xs font-semibold bg-primary/10 text-slate-900 rounded border border-primary/20" href="#">Global View</a>
+<a class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-900" href="#">Intelligence</a>
+<a class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-900" href="#">Case Strategy</a>
+<a class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-900" href="#">Compliance</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="pl-8 pr-4 py-1.5 bg-slate-100 border-none rounded text-xs w-64 focus:ring-1 focus:ring-primary transition-all" placeholder="Search Entity, Embassy, or Case ID..." type="text"/>
+</div>
+<div class="flex items-center gap-2 border-l border-slate-200 pl-4">
+<button class="p-1.5 hover:bg-slate-100 rounded relative">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-1.5 right-1.5 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="flex items-center gap-2 pl-2">
+<div class="text-right leading-none hidden sm:block">
+<p class="text-[11px] font-bold">M. J. Sterling</p>
+<p class="text-[10px] text-slate-400">Senior Intelligence Analyst</p>
+</div>
+<img class="size-8 rounded shadow-sm border border-slate-200" data-alt="Professional portrait of a male analyst" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDYBC8hQiUM0oBc4hc0rk3YXEXAStrStRQfWdtxk9hpHetSbZ4AuxQqbN593F2LLkfl-xwIkXPyww4SfUH5hEZVFk7VWhIgiUlL0_xj_ecYXrZPFAaCE6uAzGfn0he1AkvDSL8lWzNQAgpshS_8T7d-rmUpYfUWmQHP3x_21A_qeBGBpWjaTsxYyMeQBJf6X7LbTBw4Ip2mJXftXD6j4wjdaJ8EmP7w06vlkpT0UbTKbi21NYQct4U5xq4p9rxlWfxZzd2rswmpPxE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Volatility Ticker -->
+<div class="h-9 bg-black text-white flex items-center overflow-hidden border-b border-primary/30">
+<div class="px-4 bg-primary text-black font-black text-[10px] h-full flex items-center shrink-0 uppercase tracking-[0.2em]">Live Updates</div>
+<div class="flex items-center gap-8 ticker-animation animate-marquee px-4 text-[11px] font-medium text-slate-300">
+<span class="flex items-center gap-1"><span class="text-primary">●</span> LAGOS (LOS): RFE Rate +12.4%</span>
+<span class="flex items-center gap-1"><span class="text-primary">●</span> MUMBAI (BOM): Processing Lead Time -3 Days</span>
+<span class="flex items-center gap-1"><span class="text-primary">●</span> SHANGHAI (PVG): Political Sensitivity Threshold Adjusted to 'High'</span>
+<span class="flex items-center gap-1"><span class="text-primary">●</span> LONDON (LHR): Strategic Approval Priority Peak</span>
+<span class="flex items-center gap-1"><span class="text-primary">●</span> DUBAI (DXB): New Golden Visa Pathway Protocol Detected</span>
+</div>
+</div>
+<!-- Main Workspace -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Sidebar Navigation (Collapsed) -->
+<aside class="w-14 flex flex-col items-center py-4 bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 shrink-0">
+<div class="flex flex-col gap-6">
+<button class="p-2 text-primary bg-primary/10 rounded-lg" title="Dashboard">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-600" title="Cases">
+<span class="material-symbols-outlined">folder_open</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-600" title="Intelligence Map">
+<span class="material-symbols-outlined">public</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-600" title="Strategy Builder">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-600" title="Reporting">
+<span class="material-symbols-outlined">description</span>
+</button>
+</div>
+<div class="mt-auto flex flex-col gap-6">
+<button class="p-2 text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</aside>
+<!-- Left Column: Tasks & Feeds -->
+<div class="w-80 border-r border-slate-200 flex flex-col shrink-0 bg-white">
+<!-- Analyst Task Queue -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-slate-200 flex justify-between items-center bg-white">
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Analyst Task Queue</h2>
+<span class="bg-primary text-slate-900 text-[10px] px-1.5 py-0.5 font-bold rounded">12 New</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2">
+<!-- Task Card -->
+<div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm hover:border-primary cursor-pointer transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-red-600 bg-red-50 px-1.5 py-0.5 rounded">CRITICAL</span>
+<span class="text-[10px] text-slate-400">24m ago</span>
+</div>
+<p class="text-xs font-semibold text-slate-800 leading-tight">Review Lagos H1-B Mass Submission RFE</p>
+<div class="mt-3 flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="size-5 rounded-full ring-2 ring-white" data-alt="Female team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-HvsRokla7rShqbpAptR9WPPCnXQ7uQRgiy2fmEHW_unBwsH8Dm1LPR4jLuNKWT1yYFRxbXnzQuFvaki1BHrnp50hnvpyspEVFjm2Bd_KQsP2-7MexKrAVA7vk6O4v-VhT1O2wbDYOb7THlTUmnjDsBSYkhaumzG8RjaQN4nRkmQjtV-uMMoZ_8A9inLaT4NPQUy_o6qg77HBuoz8_vC6v06A7KcCLYeWBFYUX1umC20QXrQx-pQGS0TToy_VgG7IWM13-BU7T22A"/>
+<div class="size-5 bg-slate-100 rounded-full flex items-center justify-center ring-2 ring-white">
+<span class="text-[8px] font-bold">+2</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</div>
+</div>
+<div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm hover:border-primary cursor-pointer transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">STRATEGIC</span>
+<span class="text-[10px] text-slate-400">1h ago</span>
+</div>
+<p class="text-xs font-semibold text-slate-800 leading-tight">Embassy Risk Level Update: Beijing (PEK)</p>
+<div class="mt-3 flex items-center justify-between">
+<div class="flex items-center gap-1 text-[10px] font-medium text-slate-500">
+<span class="material-symbols-outlined text-sm">schedule</span> Due EOD
+                            </div>
+</div>
+</div>
+<!-- Case Ingestion Feed Sub-section -->
+<div class="mt-6">
+<h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">Recent Ingestions</h3>
+<div class="space-y-1.5">
+<div class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group border border-transparent hover:border-slate-200">
+<div class="size-8 rounded bg-slate-200 shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 text-sm">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[11px] font-bold truncate">CAS-9842-X: Alpha Corp</p>
+<p class="text-[10px] text-slate-500">L-1A Blanket Routing</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-green-600">98.4%</p>
+<p class="text-[9px] text-slate-400">Confidence</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group border border-transparent hover:border-slate-200">
+<div class="size-8 rounded bg-slate-200 shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 text-sm">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[11px] font-bold truncate">CAS-9843-Y: Zenith Tech</p>
+<p class="text-[10px] text-slate-500">O-1 Extraordinary Ability</p>
+</div>
+<div class="text-right">
+<p class="text-primary-dark font-black">97.1%</p>
+<p class="text-[9px] text-slate-400">Confidence</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="m-3 bg-primary text-black font-black text-[10px] py-3 rounded-none shadow-md hover:bg-primary-dark hover:text-white transition-all flex items-center justify-center gap-2 uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">add</span> New Strategic Action
+                </button>
+</div>
+</div>
+<!-- Center Column: Main Analytics & Map -->
+<div class="flex-1 bg-background-light flex flex-col overflow-hidden relative">
+<!-- Global Metrics Bar -->
+<div class="grid grid-cols-4 border-b border-slate-200 bg-white">
+<div class="p-4 border-r border-slate-100 flex flex-col justify-center bg-white">
+<span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Active Applications</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-light tracking-tighter">1,284</span>
+<span class="text-[10px] font-bold text-primary-dark">+4.2%</span>
+</div>
+</div>
+<div class="p-4 border-r border-slate-100 flex flex-col justify-center bg-white">
+<span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Critical Alerts</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-light tracking-tighter text-red-600">12</span>
+<span class="text-[10px] font-bold text-red-500">+2</span>
+</div>
+</div>
+<div class="p-4 border-r border-slate-100 flex flex-col justify-center bg-primary/5">
+<span class="text-[9px] font-black text-primary-dark uppercase tracking-widest">Avg Strategy Success</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-primary-dark">97.4%</span>
+<span class="text-[10px] font-black text-primary-dark">ELITE GRADE</span>
+</div>
+</div>
+<div class="p-4 flex flex-col justify-center bg-white">
+<span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Embassy Latency</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-light tracking-tighter">18.4d</span>
+<span class="text-[10px] font-bold text-red-400">+1.2d</span>
+</div>
+</div>
+</div>
+<!-- Heatmap / Intelligence Map Section -->
+<div class="flex-1 relative overflow-hidden bg-slate-200">
+<!-- Map Placeholder -->
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&amp;fit=crop&amp;q=80&amp;w=1200')] bg-cover bg-center opacity-30 mix-blend-multiply" data-location="World Map" style=""></div>
+<!-- Map Overlay Elements -->
+<div class="absolute inset-0 p-6 pointer-events-none">
+<!-- Map Controls -->
+<div class="absolute right-6 top-6 flex flex-col gap-2 pointer-events-auto">
+<button class="size-9 bg-white shadow-lg border border-slate-200 rounded flex items-center justify-center hover:bg-slate-50">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+<button class="size-9 bg-white shadow-lg border border-slate-200 rounded flex items-center justify-center hover:bg-slate-50">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<button class="size-9 bg-white shadow-lg border border-slate-200 rounded flex items-center justify-center hover:bg-slate-50 mt-4">
+<span class="material-symbols-outlined text-lg">layers</span>
+</button>
+</div>
+<!-- Regional Hotspots Cards -->
+<div class="absolute top-6 left-6 w-64 space-y-4 pointer-events-auto">
+<div class="p-3 bg-white/90 backdrop-blur rounded shadow-xl border border-white">
+<div class="flex items-center gap-2 mb-2">
+<span class="size-2 rounded-full bg-red-500 animate-pulse"></span>
+<h4 class="text-[11px] font-bold uppercase tracking-wider">Global Risk Heatmap</h4>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-[10px] font-bold mb-1">
+<span>EMEA Volatility</span>
+<span class="text-red-600">High Risk</span>
+</div>
+<div class="h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[78%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold mb-1">
+<span>APAC Throughput</span>
+<span class="text-primary">Optimized</span>
+</div>
+<div class="h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Pins (Simulated Map Indicators) -->
+<div class="absolute top-[35%] left-[65%] pointer-events-auto group">
+<div class="relative">
+<div class="size-4 bg-primary rounded-full ring-4 ring-primary/30 animate-pulse cursor-pointer"></div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-32 p-2 bg-slate-900 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl">
+<p class="font-bold border-b border-white/20 pb-1 mb-1">Shanghai (PVG)</p>
+<p class="text-slate-300">Strategy Success: 98.2%</p>
+<p class="text-slate-300">Wait Time: 12 days</p>
+</div>
+</div>
+</div>
+<div class="absolute top-[55%] left-[45%] pointer-events-auto group">
+<div class="relative">
+<div class="size-4 bg-red-500 rounded-full ring-4 ring-red-500/30 animate-pulse cursor-pointer"></div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-32 p-2 bg-slate-900 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl">
+<p class="font-bold border-b border-white/20 pb-1 mb-1">Lagos (LOS)</p>
+<p class="text-slate-300">Volatility Level: 9/10</p>
+<p class="text-slate-300">RFE Alert Active</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Data Panel: Real-time Application Queues -->
+<div class="h-64 border-t border-slate-200 bg-white flex flex-col">
+<div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h2 class="text-xs font-black uppercase tracking-[0.15em] text-slate-900">Real-time Application Queues</h2>
+<span class="px-3 py-1 bg-black text-primary text-[9px] font-black rounded-none border border-primary/50 tracking-widest">97%+ APPROVAL STRATEGY ACTIVE</span>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-white border border-slate-200 text-[9px] font-black rounded-none uppercase hover:bg-slate-50 tracking-widest transition-all">Export Dataset</button>
+<button class="px-3 py-1 bg-white border border-slate-200 text-[9px] font-black rounded-none uppercase hover:bg-slate-50 tracking-widest transition-all">Filter</button>
+</div>
+</div>
+<div class="flex-1 overflow-x-auto overflow-y-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead class="bg-slate-50/50 sticky top-0">
+<tr class="text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">
+<th class="px-4 py-3">Reference ID</th>
+<th class="px-4 py-3">Applicant Entity</th>
+<th class="px-4 py-3">Post Location</th>
+<th class="px-4 py-3">Visa Type</th>
+<th class="px-4 py-3">Strategic Route</th>
+<th class="px-4 py-3">Confidence Score</th>
+<th class="px-4 py-3">Status</th>
+<th class="px-4 py-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-[11px] divide-y divide-slate-50">
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-4 py-2 font-mono text-slate-500">IMM-2024-8791</td>
+<td class="px-4 py-2 font-bold">Oracle Global Dev.</td>
+<td class="px-4 py-2 flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                    Hyderabad (HYD)
+                                </td>
+<td class="px-4 py-2"><span class="px-1.5 py-0.5 bg-slate-100 rounded">H-1B</span></td>
+<td class="px-4 py-2 font-medium italic">Premium Expedited Path B</td>
+<td class="text-primary-dark font-black">99.2%</td>
+<td class="px-4 py-2">
+<span class="flex items-center gap-1.5 text-green-600 font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Strategy Validated
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 bg-white border border-slate-200 rounded shadow-sm hover:border-primary">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group bg-primary/5">
+<td class="px-4 py-2 font-mono text-slate-500">IMM-2024-9102</td>
+<td class="px-4 py-2 font-bold">Tesla Automation</td>
+<td class="px-4 py-2 flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-red-500"></span>
+                                    Berlin (BER)
+                                </td>
+<td class="px-4 py-2"><span class="px-1.5 py-0.5 bg-slate-100 rounded">L-1A</span></td>
+<td class="px-4 py-2 font-medium italic">Consular Post Strategy v4</td>
+<td class="text-primary-dark font-black">97.8%</td>
+<td class="px-4 py-2">
+<span class="flex items-center gap-1.5 text-slate-500 font-bold">
+<span class="material-symbols-outlined text-sm animate-spin">refresh</span>
+                                        Analyzing Route
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 bg-white border border-slate-200 rounded shadow-sm hover:border-primary">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-4 py-2 font-mono text-slate-500">IMM-2024-8843</td>
+<td class="px-4 py-2 font-bold">SoftBank Vision</td>
+<td class="px-4 py-2 flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-yellow-500"></span>
+                                    Tokyo (NRT)
+                                </td>
+<td class="px-4 py-2"><span class="px-1.5 py-0.5 bg-slate-100 rounded">E-2</span></td>
+<td class="px-4 py-2 font-medium italic">Portfolio Investment Path</td>
+<td class="text-primary-dark font-black">98.5%</td>
+<td class="px-4 py-2">
+<span class="flex items-center gap-1.5 text-green-600 font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Strategy Validated
+                                    </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 bg-white border border-slate-200 rounded shadow-sm hover:border-primary">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Contextual Intel -->
+<div class="w-72 border-l border-slate-200 bg-white flex flex-col shrink-0">
+<div class="p-4 border-b border-slate-200">
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Embassy Sensitivity Ranking</h2>
+<p class="text-[10px] text-slate-400 mt-1">Institutional Volatility Index</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+<!-- Ranking Items -->
+<div class="flex items-center gap-3 pb-3 border-b border-slate-50">
+<span class="text-lg font-bold text-slate-300">01</span>
+<div class="flex-1">
+<p class="text-[11px] font-bold">Lagos, Nigeria (LOS)</p>
+<p class="text-[10px] text-red-500 font-medium">Extreme Volatility</p>
+</div>
+<div class="text-right">
+<span class="material-symbols-outlined text-red-500">trending_up</span>
+<p class="text-[10px] font-bold">9.2</p>
+</div>
+</div>
+<div class="flex items-center gap-3 pb-3 border-b border-slate-50">
+<span class="text-lg font-bold text-slate-300">02</span>
+<div class="flex-1">
+<p class="text-[11px] font-bold">Mumbai, India (BOM)</p>
+<p class="text-[10px] text-orange-500 font-medium">Moderate Friction</p>
+</div>
+<div class="text-right">
+<span class="material-symbols-outlined text-orange-500">trending_up</span>
+<p class="text-[10px] font-bold">7.4</p>
+</div>
+</div>
+<div class="flex items-center gap-3 pb-3 border-b border-slate-50">
+<span class="text-lg font-bold text-slate-300">03</span>
+<div class="flex-1">
+<p class="text-[11px] font-bold">Shanghai, China (PVG)</p>
+<p class="text-[10px] text-blue-500 font-medium">Strategic Monitoring</p>
+</div>
+<div class="text-right">
+<span class="material-symbols-outlined text-blue-500">trending_down</span>
+<p class="text-[10px] font-bold">6.1</p>
+</div>
+</div>
+<!-- Strategic Callout -->
+<div class="mt-8 p-4 bg-primary/10 rounded-xl border border-primary/20">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<h4 class="text-[11px] font-bold uppercase tracking-tight">Executive Intelligence</h4>
+</div>
+<p class="text-[11px] text-slate-700 leading-relaxed mb-4">
+                        Consular posts in the <span class="font-bold">Schengen Zone</span> are currently reporting a <span class="text-green-600 font-bold">14% decrease</span> in wait times for L-class petitions. Recommended: Shift non-urgent tech-transfer intakes to regional EU centers.
+                    </p>
+<button class="w-full py-1.5 text-[10px] font-bold uppercase bg-white border border-primary/40 rounded-lg hover:bg-primary/20 transition-all">View Strategic Memo</button>
+</div>
+<!-- Action Items -->
+<div class="mt-6">
+<h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Priority Actions</h3>
+<div class="space-y-2">
+<div class="flex items-start gap-2">
+<input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary size-3" type="checkbox"/>
+<span class="text-[11px] text-slate-600">Approve PVG Route Override</span>
+</div>
+<div class="flex items-start gap-2">
+<input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary size-3" type="checkbox"/>
+<span class="text-[11px] text-slate-600">Escalate RFE-882 to Legal</span>
+</div>
+<div class="flex items-start gap-2">
+<input checked="" class="mt-1 rounded border-slate-300 text-primary focus:ring-primary size-3" type="checkbox"/>
+<span class="text-[11px] text-slate-600 line-through opacity-50">Sync BOM Consular Feed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- System Status -->
+<div class="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-green-500 shadow-sm"></span>
+<span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Node: Secure</span>
+</div>
+<span class="text-[9px] font-mono text-slate-400">v4.8.22-PRO</span>
+</div>
+</div>
+</main>
+<!-- Modal Placeholder Overlay (Hidden by default) -->
+<div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[100] hidden items-center justify-center" id="modal-overlay">
+<div class="bg-white rounded-xl shadow-2xl w-[600px] overflow-hidden">
+<div class="p-6 border-b border-slate-100">
+<h3 class="text-lg font-bold">New Strategic Action</h3>
+</div>
+<div class="p-6">
+<!-- Content would go here -->
+</div>
+</div>
+</div>
+</body></html>

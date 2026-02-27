@@ -1,0 +1,443 @@
+openapi: 3.0.3
+info:
+  title: Visaintel Immigration Risk Intelligence API
+  description: |
+    AI-powered immigration risk intelligence platform. Retrieve assessments, scores,
+    advisories, and manage cases within your institutional scope.
+  version: 2.1.0
+  contact:
+    name: Visaintel Support
+
+servers:
+  - url: http://localhost:3000
+    description: Development
+  - url: /api
+    description: Relative (use API base)
+
+tags:
+  - name: Auth
+    description: Authentication and tokens
+  - name: Assessments
+    description: Risk assessments and cases
+  - name: Tokens
+    description: Applicant and access tokens
+  - name: Intake
+    description: Application intake
+  - name: Admin
+    description: Admin and configuration
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  headers:
+    Authorization:
+      type: string
+      required: true
+      example: Bearer YOUR_ACCESS_TOKEN
+
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Staff login
+      description: Authenticate with email and password to receive access and refresh tokens.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: Successful login
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token: { type: string }
+                  refresh_token: { type: string }
+                  user: { type: object }
+        '401':
+          description: Invalid credentials
+
+  /api/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refresh_token: { type: string }
+      responses:
+        '200':
+          description: New access token
+        '401':
+          description: Invalid or expired refresh token
+
+  /api/cases:
+    get:
+      tags: [Assessments]
+      summary: List risk assessments
+      description: |
+        Retrieve a paginated list of all active immigration risk assessments within your institutional scope.
+        Provides real-time access to the latest intelligence scores and status updates.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [intake_pending, scoring_complete, heightened_review, outcome_logged]
+          description: Filter by case status
+        - name: withSummary
+          in: query
+          schema:
+            type: string
+            enum: ['true', 'false']
+          description: Include applicant summary from intake
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+          description: Maximum records to return
+      responses:
+        '200':
+          description: List of assessments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cases:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string, format: uuid }
+                        status: { type: string }
+                        applicantName: { type: string }
+                        destinationCountry: { type: string }
+                        visaType: { type: string }
+                        created_at: { type: string, format: date-time }
+        '401':
+          description: Unauthorized
+
+    post:
+      tags: [Assessments]
+      summary: Create risk profile
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, default: intake_pending }
+      responses:
+        '201':
+          description: Case created
+        '401':
+          description: Unauthorized
+
+  /api/cases/{id}:
+    get:
+      tags: [Assessments]
+      summary: Retrieve assessment
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Case details
+        '404':
+          description: Case not found
+
+  /api/cases/{id}/score:
+    get:
+      tags: [Assessments]
+      summary: Retrieve scoring
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Intelligence score and risk tier
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  score: { type: number, description: Score 0.0–1.0 }
+                  risk_tier: { type: string, enum: [LOW, MEDIUM, HIGH, CRITICAL] }
+                  indicators: { type: array, items: { type: string } }
+        '404':
+          description: Case not found
+
+  /api/cases/{id}/advisory:
+    get:
+      tags: [Assessments]
+      summary: Get AI advisory
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: AI-generated advisory
+        '404':
+          description: Case not found
+
+  /api/cases/{id}/alternatives:
+    get:
+      tags: [Assessments]
+      summary: Get AI-suggested alternatives
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Visa types, countries, opportunities
+        '404':
+          description: Case not found
+
+  /api/cases/{id}/outcome:
+    post:
+      tags: [Assessments]
+      summary: Log outcome
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [determination]
+              properties:
+                determination: { type: string, enum: [approved, refused] }
+                refusalCode: { type: string }
+                processingDurationDays: { type: integer }
+      responses:
+        '200':
+          description: Outcome logged
+        '404':
+          description: Case not found
+
+  /api/cases/{id}/email-preview:
+    get:
+      tags: [Assessments]
+      summary: Email summary preview
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: demo
+          in: query
+          schema: { type: string, enum: ['1'] }
+        - name: determination
+          in: query
+          schema: { type: string, enum: [approved, refused] }
+      responses:
+        '200':
+          description: Email HTML preview
+        '404':
+          description: Case not found
+
+  /api/intake/submit:
+    post:
+      tags: [Intake]
+      summary: Submit intake
+      description: Submit application intake (requires applicant token in header).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                identity: { type: object }
+                travel: { type: object }
+                documents: { type: object }
+      responses:
+        '201':
+          description: Intake submitted
+        '401':
+          description: Invalid or expired token
+
+  /api/access-links/validate:
+    post:
+      tags: [Tokens]
+      summary: Validate access link
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: Token valid
+        '401':
+          description: Invalid or expired
+
+  /api/access-links/generate:
+    post:
+      tags: [Tokens]
+      summary: Generate access link
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expiresInHours: { type: integer }
+      responses:
+        '200':
+          description: Link generated
+        '401':
+          description: Unauthorized
+
+  /api/applicant-tokens/generate:
+    post:
+      tags: [Tokens]
+      summary: Generate applicant token
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                caseId: { type: string }
+                expiresInHours: { type: integer }
+      responses:
+        '200':
+          description: Token generated
+        '401':
+          description: Unauthorized
+
+  /api/red-flags:
+    get:
+      tags: [Assessments]
+      summary: List red flags library
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Red flags library
+
+  /api/model-versions:
+    get:
+      tags: [Assessments]
+      summary: List model versions
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Model versions
+
+  /api/analytics/consultant-bias:
+    get:
+      tags: [Admin]
+      summary: Consultant bias metrics
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Bias metrics
+
+  /api/analytics/drift-alerts:
+    get:
+      tags: [Admin]
+      summary: Drift alerts
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Drift alerts
+
+  /api/live-updates:
+    get:
+      tags: [Assessments]
+      summary: Live updates for ticker
+      description: Aggregates drift alerts, case activity, refusal metrics, embassy pipeline for the live updates bar.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 12 }
+      responses:
+        '200':
+          description: Live update items
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        text: { type: string }
+                        type: { type: string, enum: [alert, metric, activity, embassy] }
+
+  /api/admin/audit-logs:
+    get:
+      tags: [Admin]
+      summary: Audit logs
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Audit log entries
+
+  /api/admin/api-keys:
+    get:
+      tags: [Admin]
+      summary: List API keys
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: API keys
+    post:
+      tags: [Admin]
+      summary: Create API key
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: API key created
+
+  /health:
+    get:
+      tags: [Admin]
+      summary: Health check
+      responses:
+        '200':
+          description: Service healthy

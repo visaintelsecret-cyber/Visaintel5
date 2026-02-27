@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffc105",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#231e0f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Visaintel Risk Intelligence | Secure Terminal</title>
+</head>
+<body class="bg-white font-display text-[#0F172A] min-h-screen flex flex-col antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between border-b border-slate-100 bg-white/80 backdrop-blur-md px-6 md:px-12 py-4 sticky top-0 z-50">
+<div class="flex flex-col">
+<h1 class="text-[#0F172A] text-lg font-black tracking-tight leading-none">Visaintel</h1>
+<span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">Risk Intelligence Platform</span>
+</div>
+<div class="hidden md:flex items-center gap-2">
+<div class="size-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">System Status: Operational</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex items-center justify-center p-6 bg-white">
+<!-- Login Card -->
+<div class="w-full max-w-[400px] bg-white border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-xl overflow-hidden">
+<!-- Card Header -->
+<div class="p-8 text-center border-b border-slate-100 dark:border-slate-800">
+
+<h2 class="text-xl font-bold text-[#0F172A] tracking-tight">Institutional Gateway</h2>
+</div>
+<!-- Form Section -->
+<div class="p-8 space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">INSTITUTIONAL ID</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">badge</span>
+<input class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-lg focus:ring-1 focus:ring-primary focus:border-primary transition-all outline-none text-[#0F172A] text-sm placeholder:text-slate-400" placeholder="e.g. officer@agency.gov" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">ACCESS PASSWORD</label>
+<a class="text-[10px] font-bold text-primary uppercase hover:underline" href="#">Reset Credentials</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
+<input class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-lg focus:ring-1 focus:ring-primary focus:border-primary transition-all outline-none text-[#0F172A] text-sm placeholder:text-slate-400" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+<!-- MFA Notice -->
+<div class="flex items-start gap-3 p-4 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg">
+<span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase">MFA Required</span>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">Identity verification via physical security key or encrypted mobile token will be requested in the next step.</p>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full group relative flex items-center justify-center gap-3 bg-[#FFC105] hover:bg-[#e6ae00] text-[#0F172A] font-bold py-4 px-6 rounded-lg transition-all shadow-md active:scale-[0.98]">
+<span class="uppercase tracking-widest text-sm">Authorize &amp; Enter Terminal</span>
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">login</span>
+</button>
+</div>
+<!-- Footer Security Brand -->
+</div>
+</main>
+<!-- Global Footer -->
+<footer class="px-12 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase">
+<div>
+                © 2024 Visaintel
+            </div>
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">Security Protocol</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Compliance</a>
+</div>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-xs">public</span>
+                Global Node: 04-B / Secure
+            </div>
+</footer>
+</div>
+</body></html>

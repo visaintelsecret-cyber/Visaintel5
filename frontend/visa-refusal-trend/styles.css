@@ -1,0 +1,635 @@
+/**
+ * Visa Refusal Global Trend — Matches dashboard UI design flow
+ */
+
+.visa-refusal-trend .main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #f8fafc;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.visa-refusal-trend .page-header {
+  margin-bottom: 1.5rem;
+}
+
+.visa-refusal-trend .page-title-block h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .page-subtitle {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+/* Filter bar */
+.visa-refusal-trend .filter-bar {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.visa-refusal-trend .filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.visa-refusal-trend .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.visa-refusal-trend .filter-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .filter-select {
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+  color: #0f172a;
+  min-width: 140px;
+}
+
+.visa-refusal-trend .btn-apply,
+.visa-refusal-trend .btn-reset {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+}
+
+.visa-refusal-trend .btn-apply {
+  background: #eab308;
+  color: #0f172a;
+  border-color: #eab308;
+}
+
+.visa-refusal-trend .btn-apply:hover {
+  background: #ca9a04;
+}
+
+.visa-refusal-trend .btn-reset {
+  background: #fff;
+  color: #64748b;
+}
+
+.visa-refusal-trend .btn-reset:hover {
+  background: #f1f5f9;
+}
+
+/* KPI row */
+.visa-refusal-trend .kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.visa-refusal-trend .kpi-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.visa-refusal-trend .kpi-card.alert-card {
+  background: #fef08a;
+  border-color: #eab308;
+}
+
+.visa-refusal-trend .kpi-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.visa-refusal-trend .kpi-card-header h3 {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.visa-refusal-trend .kpi-badge {
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.visa-refusal-trend .kpi-badge.live {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.visa-refusal-trend .kpi-badge.high {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.visa-refusal-trend .kpi-card-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .kpi-card-change {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.visa-refusal-trend .kpi-card-change.negative {
+  color: #dc2626;
+}
+
+.visa-refusal-trend .kpi-card-change.positive {
+  color: #16a34a;
+}
+
+.visa-refusal-trend .kpi-card-bar {
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 3px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.visa-refusal-trend .kpi-bar-fill {
+  height: 100%;
+  background: #eab308;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.visa-refusal-trend .kpi-bar-fill.high {
+  background: #dc2626;
+}
+
+.visa-refusal-trend .kpi-card-note {
+  font-size: 0.6875rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+/* Trend table */
+.visa-refusal-trend .trend-table-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.visa-refusal-trend .trend-table-panel .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.visa-refusal-trend .trend-table-panel .panel-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .link-download {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #eab308;
+  text-decoration: none;
+}
+
+.visa-refusal-trend .link-download:hover {
+  text-decoration: underline;
+}
+
+.visa-refusal-trend .trend-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.visa-refusal-trend .trend-table th {
+  text-align: left;
+  padding: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.visa-refusal-trend .trend-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .trend-table tr:hover td {
+  background: #f8fafc;
+}
+
+.visa-refusal-trend .trend-bar {
+  width: 80px;
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.visa-refusal-trend .trend-bar .fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.visa-refusal-trend .trend-bar .fill.high {
+  background: #dc2626;
+}
+
+.visa-refusal-trend .trend-bar .fill.medium {
+  background: #eab308;
+}
+
+.visa-refusal-trend .trend-bar .fill.low {
+  background: #16a34a;
+}
+
+.visa-refusal-trend .change-negative {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.visa-refusal-trend .change-positive {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.visa-refusal-trend .status-badge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.visa-refusal-trend .status-badge.critical {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.visa-refusal-trend .status-badge.watch {
+  background: #fef08a;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .status-badge.stable {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.visa-refusal-trend .kpi-badge.lightning {
+  background: transparent;
+  padding: 0;
+}
+
+.visa-refusal-trend .kpi-badge.lightning svg {
+  color: #0f172a;
+}
+
+/* Two-column layout */
+.visa-refusal-trend .two-col {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.visa-refusal-trend .trend-section .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.visa-refusal-trend .panel-icon {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.visa-refusal-trend .btn-download-data {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.visa-refusal-trend .btn-download-data:hover {
+  background: #1e293b;
+}
+
+/* Consular Volatility panel */
+.visa-refusal-trend .consular-volatility-panel .panel-header {
+  margin-bottom: 1rem;
+}
+
+.visa-refusal-trend .volatility-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.visa-refusal-trend .volatility-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.8125rem;
+}
+
+.visa-refusal-trend .volatility-item:last-child {
+  border-bottom: none;
+}
+
+.visa-refusal-trend .vol-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.visa-refusal-trend .vol-post {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .vol-region {
+  font-size: 0.6875rem;
+  color: #64748b;
+}
+
+.visa-refusal-trend .vol-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+}
+
+.visa-refusal-trend .vol-value {
+  font-weight: 700;
+}
+
+.visa-refusal-trend .vol-value.high {
+  color: #dc2626;
+}
+
+.visa-refusal-trend .vol-value.medium {
+  color: #eab308;
+}
+
+.visa-refusal-trend .vol-value.low {
+  color: #16a34a;
+}
+
+.visa-refusal-trend .vol-avg {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.visa-refusal-trend .btn-expand-map {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.visa-refusal-trend .btn-expand-map:hover {
+  background: #f8fafc;
+}
+
+/* AI Pattern Recognition panel */
+.visa-refusal-trend .ai-pattern-panel .panel-header {
+  margin-bottom: 1rem;
+}
+
+.visa-refusal-trend .anomaly-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.visa-refusal-trend .anomaly-badge {
+  background: #0f172a;
+  color: #eab308;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.visa-refusal-trend .anomaly-timestamp {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.visa-refusal-trend .anomaly-desc {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.visa-refusal-trend .anomaly-detail {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.visa-refusal-trend .anomaly-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.visa-refusal-trend .btn-investigate {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.visa-refusal-trend .btn-dismiss {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.visa-refusal-trend .btn-investigate:hover { background: #1e293b; }
+.visa-refusal-trend .btn-dismiss:hover { background: #f8fafc; }
+
+/* Global Friction Map panel */
+.visa-refusal-trend .friction-map-panel .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.visa-refusal-trend .live-telemetry {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #eab308;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.visa-refusal-trend .live-telemetry .live-dot {
+  width: 6px; height: 6px;
+  background: #eab308;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.visa-refusal-trend .map-placeholder {
+  min-height: 200px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 1rem;
+  position: relative;
+}
+
+.visa-refusal-trend .map-simplified {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.visa-refusal-trend .map-region {
+  position: absolute;
+  border-radius: 4px;
+  background: rgba(234, 179, 8, 0.25);
+}
+
+.visa-refusal-trend .map-region.asia {
+  top: 15%; left: 60%;
+  width: 22%; height: 35%;
+}
+
+.visa-refusal-trend .map-region.africa {
+  top: 35%; left: 48%;
+  width: 12%; height: 25%;
+}
+
+.visa-refusal-trend .map-region.americas {
+  top: 25%; left: 15%;
+  width: 18%; height: 45%;
+}
+
+.visa-refusal-trend .map-region.europe {
+  top: 28%; left: 45%;
+  width: 15%; height: 20%;
+}
+
+.visa-refusal-trend .map-focus {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.visa-refusal-trend .dashboard-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+@media (max-width: 1024px) {
+  .visa-refusal-trend .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .visa-refusal-trend .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .visa-refusal-trend .kpi-row {
+    grid-template-columns: 1fr;
+  }
+  .visa-refusal-trend .war-room-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .visa-refusal-trend .footer-actions {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passport Intelligence — Global Mobility Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard-staff/styles.css">
+  <link rel="stylesheet" href="/passport-intelligence/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+  <div class="dashboard passport-intel">
+    <!-- Header — Standard Visaintel (use across all pages) -->
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="brand">
+          <h1 class="brand-name">Visaintel</h1>
+          <p class="brand-tagline">Staff Command Center</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="/dashboard-staff/#global" class="nav-tab">Global View</a>
+        <a href="/visa-refusal-trend/" class="nav-tab">Refusal Trend</a>
+        <a href="/consular-intelligence/" class="nav-tab">Consular Intel</a>
+        <a href="/passport-intelligence/" class="nav-tab active">Passport Intel</a>
+        <a href="/access-control/" class="nav-tab">Access Control</a>
+        <a href="/access-submissions/" class="nav-tab">Submissions</a>
+        <a href="/dashboard-staff/#compliance" class="nav-tab">Compliance</a>
+      </nav>
+      <div class="header-search">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="search" placeholder="Search Entity, Embassy, or Case ID..." class="search-input">
+      </div>
+    </header>
+
+    <!-- Live Updates Bar -->
+    <div class="live-bar">
+      <span class="live-label">Live Updates</span>
+      <div class="live-ticker">
+        <div class="live-ticker-track">
+          <span class="live-item"><span class="live-dot"></span> Lagos (LOS): RFE Rate +12.4%</span>
+          <span class="live-item"><span class="live-dot"></span> Mumbai (BOM): Processing Lead Time -3 Days</span>
+          <span class="live-item"><span class="live-dot"></span> Shanghai (PVG): Political Sensitivity Threshold Adjusted to 'High'</span>
+          <span class="live-item"><span class="live-dot"></span> London (LHR): Strategic Approval Priority</span>
+          <span class="live-item"><span class="live-dot"></span> Lagos (LOS): RFE Rate +12.4%</span>
+          <span class="live-item"><span class="live-dot"></span> Mumbai (BOM): Processing Lead Time -3 Days</span>
+          <span class="live-item"><span class="live-dot"></span> Shanghai (PVG): Political Sensitivity Threshold Adjusted to 'High'</span>
+          <span class="live-item"><span class="live-dot"></span> London (LHR): Strategic Approval Priority</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="/dashboard-staff/#global" class="sidebar-item" title="Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </a>
+          <a href="/access-control/" class="sidebar-item" title="Access Control">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </a>
+          <a href="/access-submissions/" class="sidebar-item" title="Submissions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </a>
+          <a href="/visa-refusal-trend/" class="sidebar-item" title="Refusal Trend">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </a>
+          <a href="/ai-training/" class="sidebar-item" title="AI Training">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </a>
+          <a href="/api-config/" class="sidebar-item" title="API & Keys">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </a>
+          <a href="/api-docs/" target="_blank" rel="noopener" class="sidebar-item" title="API Docs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
+          </a>
+          <a href="/consular-intelligence/" class="sidebar-item" title="Consular Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+          <a href="/passport-intelligence/" class="sidebar-item active" title="Passport Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18"/><circle cx="8" cy="13" r="1.5"/><path d="M12 12h6"/><path d="M12 15h4"/></svg>
+          </a>
+        </nav>
+        <a href="/dashboard-staff/#compliance" class="sidebar-item settings" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </a>
+        <a href="/login-access/" class="sidebar-item" title="Log out" id="logoutLink">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
+      </aside>
+
+      <main class="main-content passport-main">
+        <!-- Top Metrics Strip — Dark background with darker card containers -->
+        <div class="passport-metrics-strip">
+          <div class="passport-metrics-row">
+          <div class="metric-card">
+            <span class="metric-label">Global Mobility Index</span>
+            <span class="metric-value">192.4 <small>PTS</small></span>
+            <span class="metric-change positive">+0.8%</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Active Strategic Alerts</span>
+            <span class="metric-value">12</span>
+            <span class="metric-icon warning">⚠</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">AI Procedural Load</span>
+            <span class="metric-value">High Efficiency</span>
+            <div class="metric-bar"><span class="metric-bar-fill" style="width: 78%"></span></div>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Policy Shift Index</span>
+            <span class="metric-value">Stable</span>
+            <span class="metric-trend">→</span>
+          </div>
+          </div>
+        </div>
+
+        <div class="passport-content-grid">
+          <!-- Left Column -->
+          <div class="passport-left">
+            <section class="passport-card">
+              <h3 class="card-title">Origin Passport</h3>
+              <div class="origin-select-wrap">
+                <select class="origin-select">
+                  <option value="AFG">Afghanistan (AFG)</option>
+                  <option value="ALB">Albania (ALB)</option>
+                  <option value="DZA">Algeria (DZA)</option>
+                  <option value="AND">Andorra (AND)</option>
+                  <option value="AGO">Angola (AGO)</option>
+                  <option value="ATG">Antigua and Barbuda (ATG)</option>
+                  <option value="ARG">Argentina (ARG)</option>
+                  <option value="ARM">Armenia (ARM)</option>
+                  <option value="AUS">Australia (AUS)</option>
+                  <option value="AUT">Austria (AUT)</option>
+                  <option value="AZE">Azerbaijan (AZE)</option>
+                  <option value="BHS">Bahamas (BHS)</option>
+                  <option value="BHR">Bahrain (BHR)</option>
+                  <option value="BGD">Bangladesh (BGD)</option>
+                  <option value="BRB">Barbados (BRB)</option>
+                  <option value="BLR">Belarus (BLR)</option>
+                  <option value="BEL">Belgium (BEL)</option>
+                  <option value="BLZ">Belize (BLZ)</option>
+                  <option value="BEN">Benin (BEN)</option>
+                  <option value="BTN">Bhutan (BTN)</option>
+                  <option value="BOL">Bolivia (BOL)</option>
+                  <option value="BIH">Bosnia and Herzegovina (BIH)</option>
+                  <option value="BWA">Botswana (BWA)</option>
+                  <option value="BRA">Brazil (BRA)</option>
+                  <option value="BRN">Brunei (BRN)</option>
+                  <option value="BGR">Bulgaria (BGR)</option>
+                  <option value="BFA">Burkina Faso (BFA)</option>
+                  <option value="BDI">Burundi (BDI)</option>
+                  <option value="CPV">Cabo Verde (CPV)</option>
+                  <option value="KHM">Cambodia (KHM)</option>
+                  <option value="CMR">Cameroon (CMR)</option>
+                  <option value="CAN">Canada (CAN)</option>
+                  <option value="CAF">Central African Republic (CAF)</option>
+                  <option value="TCD">Chad (TCD)</option>
+                  <option value="CHL">Chile (CHL)</option>
+                  <option value="CHN">China (CHN)</option>
+                  <option value="COL">Colombia (COL)</option>
+                  <option value="COM">Comoros (COM)</option>
+                  <option value="COG">Congo (COG)</option>
+                  <option value="COD">Congo (Democratic Republic) (COD)</option>
+                  <option value="CRI">Costa Rica (CRI)</option>
+                  <option value="CIV">Côte d'Ivoire (CIV)</option>
+                  <option value="HRV">Croatia (HRV)</option>
+                  <option value="CUB">Cuba (CUB)</option>
+                  <option value="CYP">Cyprus (CYP)</option>
+                  <option value="CZE">Czech Republic (CZE)</option>
+                  <option value="DNK">Denmark (DNK)</option>
+                  <option value="DJI">Djibouti (DJI)</option>
+                  <option value="DMA">Dominica (DMA)</option>
+                  <option value="DOM">Dominican Republic (DOM)</option>
+                  <option value="ECU">Ecuador (ECU)</option>
+                  <option value="EGY">Egypt (EGY)</option>
+                  <option value="SLV">El Salvador (SLV)</option>
+                  <option value="GNQ">Equatorial Guinea (GNQ)</option>
+                  <option value="ERI">Eritrea (ERI)</option>
+                  <option value="EST">Estonia (EST)</option>
+                  <option value="SWZ">Eswatini (SWZ)</option>
+                  <option value="ETH">Ethiopia (ETH)</option>
+                  <option value="FJI">Fiji (FJI)</option>
+                  <option value="FIN">Finland (FIN)</option>
+                  <option value="FRA">France (FRA)</option>
+                  <option value="GAB">Gabon (GAB)</option>
+                  <option value="GMB">Gambia (GMB)</option>
+                  <option value="GEO">Georgia (GEO)</option>
+                  <option value="DEU" selected>Germany (DEU)</option>
+                  <option value="GHA">Ghana (GHA)</option>
+                  <option value="GRC">Greece (GRC)</option>
+                  <option value="GRD">Grenada (GRD)</option>
+                  <option value="GTM">Guatemala (GTM)</option>
+                  <option value="GIN">Guinea (GIN)</option>
+                  <option value="GNB">Guinea-Bissau (GNB)</option>
+                  <option value="GUY">Guyana (GUY)</option>
+                  <option value="HTI">Haiti (HTI)</option>
+                  <option value="HND">Honduras (HND)</option>
+                  <option value="HUN">Hungary (HUN)</option>
+                  <option value="ISL">Iceland (ISL)</option>
+                  <option value="IND">India (IND)</option>
+                  <option value="IDN">Indonesia (IDN)</option>
+                  <option value="IRN">Iran (IRN)</option>
+                  <option value="IRQ">Iraq (IRQ)</option>
+                  <option value="IRL">Ireland (IRL)</option>
+                  <option value="ISR">Israel (ISR)</option>
+                  <option value="ITA">Italy (ITA)</option>
+                  <option value="JAM">Jamaica (JAM)</option>
+                  <option value="JPN">Japan (JPN)</option>
+                  <option value="JOR">Jordan (JOR)</option>
+                  <option value="KAZ">Kazakhstan (KAZ)</option>
+                  <option value="KEN">Kenya (KEN)</option>
+                  <option value="KIR">Kiribati (KIR)</option>
+                  <option value="PRK">North Korea (PRK)</option>
+                  <option value="KOR">South Korea (KOR)</option>
+                  <option value="KWT">Kuwait (KWT)</option>
+                  <option value="KGZ">Kyrgyzstan (KGZ)</option>
+                  <option value="LAO">Laos (LAO)</option>
+                  <option value="LVA">Latvia (LVA)</option>
+                  <option value="LBN">Lebanon (LBN)</option>
+                  <option value="LSO">Lesotho (LSO)</option>
+                  <option value="LBR">Liberia (LBR)</option>
+                  <option value="LBY">Libya (LBY)</option>
+                  <option value="LIE">Liechtenstein (LIE)</option>
+                  <option value="LTU">Lithuania (LTU)</option>
+                  <option value="LUX">Luxembourg (LUX)</option>
+                  <option value="MDG">Madagascar (MDG)</option>
+                  <option value="MWI">Malawi (MWI)</option>
+                  <option value="MYS">Malaysia (MYS)</option>
+                  <option value="MDV">Maldives (MDV)</option>
+                  <option value="MLI">Mali (MLI)</option>
+                  <option value="MLT">Malta (MLT)</option>
+                  <option value="MHL">Marshall Islands (MHL)</option>
+                  <option value="MRT">Mauritania (MRT)</option>
+                  <option value="MUS">Mauritius (MUS)</option>
+                  <option value="MEX">Mexico (MEX)</option>
+                  <option value="FSM">Micronesia (FSM)</option>
+                  <option value="MDA">Moldova (MDA)</option>
+                  <option value="MCO">Monaco (MCO)</option>
+                  <option value="MNG">Mongolia (MNG)</option>
+                  <option value="MNE">Montenegro (MNE)</option>
+                  <option value="MAR">Morocco (MAR)</option>
+                  <option value="MOZ">Mozambique (MOZ)</option>
+                  <option value="MMR">Myanmar (MMR)</option>
+                  <option value="NAM">Namibia (NAM)</option>
+                  <option value="NRU">Nauru (NRU)</option>
+                  <option value="NPL">Nepal (NPL)</option>
+                  <option value="NLD">Netherlands (NLD)</option>
+                  <option value="NZL">New Zealand (NZL)</option>
+                  <option value="NIC">Nicaragua (NIC)</option>
+                  <option value="NER">Niger (NER)</option>
+                  <option value="NGA">Nigeria (NGA)</option>
+                  <option value="MKD">North Macedonia (MKD)</option>
+                  <option value="NOR">Norway (NOR)</option>
+                  <option value="OMN">Oman (OMN)</option>
+                  <option value="PAK">Pakistan (PAK)</option>
+                  <option value="PLW">Palau (PLW)</option>
+                  <option value="PSE">Palestine (PSE)</option>
+                  <option value="PAN">Panama (PAN)</option>
+                  <option value="PNG">Papua New Guinea (PNG)</option>
+                  <option value="PRY">Paraguay (PRY)</option>
+                  <option value="PER">Peru (PER)</option>
+                  <option value="PHL">Philippines (PHL)</option>
+                  <option value="POL">Poland (POL)</option>
+                  <option value="PRT">Portugal (PRT)</option>
+                  <option value="QAT">Qatar (QAT)</option>
+                  <option value="ROU">Romania (ROU)</option>
+                  <option value="RUS">Russia (RUS)</option>
+                  <option value="RWA">Rwanda (RWA)</option>
+                  <option value="KNA">Saint Kitts and Nevis (KNA)</option>
+                  <option value="LCA">Saint Lucia (LCA)</option>
+                  <option value="VCT">Saint Vincent and the Grenadines (VCT)</option>
+                  <option value="WSM">Samoa (WSM)</option>
+                  <option value="SMR">San Marino (SMR)</option>
+                  <option value="STP">São Tomé and Príncipe (STP)</option>
+                  <option value="SAU">Saudi Arabia (SAU)</option>
+                  <option value="SEN">Senegal (SEN)</option>
+                  <option value="SRB">Serbia (SRB)</option>
+                  <option value="SYC">Seychelles (SYC)</option>
+                  <option value="SLE">Sierra Leone (SLE)</option>
+                  <option value="SGP">Singapore (SGP)</option>
+                  <option value="SVK">Slovakia (SVK)</option>
+                  <option value="SVN">Slovenia (SVN)</option>
+                  <option value="SLB">Solomon Islands (SLB)</option>
+                  <option value="SOM">Somalia (SOM)</option>
+                  <option value="ZAF">South Africa (ZAF)</option>
+                  <option value="SSD">South Sudan (SSD)</option>
+                  <option value="ESP">Spain (ESP)</option>
+                  <option value="LKA">Sri Lanka (LKA)</option>
+                  <option value="SDN">Sudan (SDN)</option>
+                  <option value="SUR">Suriname (SUR)</option>
+                  <option value="SWE">Sweden (SWE)</option>
+                  <option value="CHE">Switzerland (CHE)</option>
+                  <option value="SYR">Syria (SYR)</option>
+                  <option value="TWN">Taiwan (TWN)</option>
+                  <option value="TJK">Tajikistan (TJK)</option>
+                  <option value="TZA">Tanzania (TZA)</option>
+                  <option value="THA">Thailand (THA)</option>
+                  <option value="TLS">Timor-Leste (TLS)</option>
+                  <option value="TGO">Togo (TGO)</option>
+                  <option value="TON">Tonga (TON)</option>
+                  <option value="TTO">Trinidad and Tobago (TTO)</option>
+                  <option value="TUN">Tunisia (TUN)</option>
+                  <option value="TUR">Turkey (TUR)</option>
+                  <option value="TKM">Turkmenistan (TKM)</option>
+                  <option value="TUV">Tuvalu (TUV)</option>
+                  <option value="UGA">Uganda (UGA)</option>
+                  <option value="UKR">Ukraine (UKR)</option>
+                  <option value="ARE">United Arab Emirates (ARE)</option>
+                  <option value="GBR">United Kingdom (GBR)</option>
+                  <option value="USA">United States (USA)</option>
+                  <option value="URY">Uruguay (URY)</option>
+                  <option value="UZB">Uzbekistan (UZB)</option>
+                  <option value="VUT">Vanuatu (VUT)</option>
+                  <option value="VAT">Vatican City (VAT)</option>
+                  <option value="VEN">Venezuela (VEN)</option>
+                  <option value="VNM">Vietnam (VNM)</option>
+                  <option value="YEM">Yemen (YEM)</option>
+                  <option value="ZMB">Zambia (ZMB)</option>
+                  <option value="ZWE">Zimbabwe (ZWE)</option>
+                </select>
+              </div>
+              <div class="origin-rank-card">
+                <span class="origin-rank-flag">🇩🇪</span>
+                <span class="origin-rank">Performance Rank Global #02</span>
+              </div>
+            </section>
+
+            <section class="passport-card">
+              <h3 class="card-title">★ Top Corridor Matches</h3>
+              <ul class="corridor-list">
+                <li><span class="corridor-flag">🇨🇦</span> Canada <span class="match-badge">98% MATCH</span><br><small>Economic Mobility Pathway - Talent Stream</small></li>
+                <li><span class="corridor-flag">🇵🇹</span> Portugal <span class="match-badge">94% MATCH</span><br><small>Golden Visa / D7 Passive Income</small></li>
+                <li><span class="corridor-flag">🇸🇬</span> Singapore <span class="match-badge">91% MATCH</span><br><small>Tech Pass / Employment Pass</small></li>
+                <li><span class="corridor-flag">🇦🇪</span> UAE <span class="match-badge">88% MATCH</span><br><small>Golden Visa / Freelance Permit</small></li>
+              </ul>
+              <a href="#" class="view-all-link">View All Corridors</a>
+            </section>
+
+            <section class="passport-card">
+              <h3 class="card-title card-title-alert">Strategic Alerts</h3>
+              <ul class="alert-list">
+                <li><span class="alert-dot red"></span> ETIAS implementation date officially shifted to Q2 2025</li>
+                <li><span class="alert-dot yellow"></span> Tier 2 visa thresholds increased for tech sectors</li>
+                <li><span class="alert-dot green"></span> New 'Destination Thailand Visa' launched for 180-day stay</li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Center Column -->
+          <div class="passport-center">
+            <section class="passport-card grid-card">
+              <h3 class="card-title">Global Opportunity Grid</h3>
+              <div class="grid-filters">
+                <select class="filter-select" id="filterAgeBracket">
+                  <option value="">Age Bracket</option>
+                  <option value="18-24">18–24</option>
+                  <option value="25-34">25–34</option>
+                  <option value="35-44">35–44</option>
+                  <option value="45-54">45–54</option>
+                  <option value="55-64">55–64</option>
+                  <option value="65+">65+</option>
+                  <option value="all">All Ages</option>
+                </select>
+                <select class="filter-select" id="filterIncomeClass">
+                  <option value="">Income Class</option>
+                  <option value="low">Low (under $30k)</option>
+                  <option value="medium">Medium ($30k–$75k)</option>
+                  <option value="high">High ($75k–$150k)</option>
+                  <option value="upper">Upper ($150k+)</option>
+                  <option value="all">All Income Levels</option>
+                </select>
+              </div>
+              <div class="opportunity-table-wrap">
+                <table class="opportunity-table">
+                  <thead>
+                    <tr>
+                      <th>Target Country</th>
+                      <th>Visa Category</th>
+                      <th>Success Rate</th>
+                      <th>Processing</th>
+                      <th>Trend</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>🇯🇵 Japan</td><td>Spec. Skilled Worker</td><td><span class="rate-bar high" style="width: 82%"></span> 82%</td><td>14–21 Days</td><td class="trend-up">↑</td></tr>
+                    <tr><td>🇬🇧 United Kingdom</td><td>Global Talent (Tier 1)</td><td><span class="rate-bar high" style="width: 76%"></span> 76%</td><td>2–3 Months</td><td class="trend-up">↑</td></tr>
+                    <tr><td>🇰🇷 South Korea</td><td>Digital Nomad Visa</td><td><span class="rate-bar mid" style="width: 64%"></span> 64%</td><td>8–12 Weeks</td><td class="trend-stable">→</td></tr>
+                    <tr><td>🇪🇪 Estonia</td><td>Digital Nomad Visa</td><td><span class="rate-bar mid" style="width: 58%"></span> 58%</td><td>6–8 Weeks</td><td class="trend-down">↓</td></tr>
+                    <tr><td>🇨🇭 Switzerland</td><td>L Permit (Employment)</td><td><span class="rate-bar mid" style="width: 52%"></span> 52%</td><td>3–4 Months</td><td class="trend-stable">→</td></tr>
+                    <tr><td>🇨🇦 Canada</td><td>Spec. Skilled Worker</td><td><span class="rate-bar low" style="width: 38%"></span> 38%</td><td>12–18 Months</td><td class="trend-down">↓</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="grid-pagination">
+                <span class="pagination-info">Showing 1–15 of 248 corridor opportunities</span>
+                <div class="pagination-pages">
+                  <a href="#" class="page-num active">1</a>
+                  <a href="#" class="page-num">2</a>
+                  <a href="#" class="page-num">3</a>
+                  <span class="page-ellipsis">…</span>
+                  <a href="#" class="page-num">18</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="passport-card map-card">
+              <h3 class="card-title">Interactive Corridor Mapping</h3>
+              <div class="map-container" id="corridorMapContainer">
+                <div class="map-placeholder map-with-bg" id="mapPlaceholder">
+                  <div class="map-placeholder-content">
+                    <span class="map-placeholder-icon" aria-hidden="true">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <span class="map-placeholder-label">Interactive Corridor Mapping</span>
+                    <button type="button" class="btn-init-map" id="btnInitMap">Initialize Visualization</button>
+                  </div>
+                </div>
+                <div id="corridorMap" class="corridor-map" style="display:none;"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column -->
+          <div class="passport-right">
+            <section class="passport-card advisor-card">
+              <div class="advisor-header">
+                <div class="advisor-header-inner">
+                  <span class="advisor-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </span>
+                  <div>
+                    <h3 class="card-title">Consular AI Advisor</h3>
+                    <p class="advisor-subtitle">Strategic Executive Interface</p>
+                  </div>
+                </div>
+              </div>
+              <div class="advisor-chat">
+                <div class="chat-msg advisor">Processing time decrease detected for Germany → Japan corridor. Down 12% vs. prior quarter.</div>
+                <div class="chat-msg user">What's the risk level for policy shifts in the UK?</div>
+                <div class="chat-msg advisor">Risk Level: Elevated (64/100). Primary drivers: sponsor list changes, salary thresholds. Recommend monitoring Tier 2 updates.</div>
+              </div>
+              <div class="advisor-input-wrap">
+                <input type="text" placeholder="Ask about procedure shifts..." class="advisor-input">
+                <button type="button" class="btn-send">→</button>
+              </div>
+              <div class="advisor-actions">
+                <button type="button" class="btn-advisor">Policy Summary</button>
+                <button type="button" class="btn-advisor">Risk Audit</button>
+                <button type="button" class="btn-advisor">Timeline</button>
+              </div>
+            </section>
+
+            <section class="passport-card briefing-card">
+              <h3 class="card-title">Intelligence Briefing</h3>
+              <p class="briefing-desc">Generate a high-density executive report of all Tier 1 opportunities for the selected origin.</p>
+              <button type="button" class="btn-generate">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Generate Intelligence Brief
+              </button>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/shared/live-updates.js"></script>
+  <script src="/shared/admin-nav.js"></script>
+  <script src="/passport-intelligence/script.js"></script>
+</body>
+</html>

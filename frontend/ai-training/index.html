@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Training Terminal — Visaintel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard-staff/styles.css">
+  <link rel="stylesheet" href="/ai-training/styles.css">
+  <link rel="stylesheet" href="/shared/float-chat.css">
+</head>
+<body>
+  <div class="dashboard ai-training">
+    <!-- Header — Matches dashboard-staff -->
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="brand">
+          <h1 class="brand-name">Visaintel</h1>
+          <p class="brand-tagline">Staff Command Center</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="/dashboard-staff/#global" class="nav-tab">Global View</a>
+        <a href="/visa-refusal-trend/" class="nav-tab">Refusal Trend</a>
+        <a href="/consular-intelligence/" class="nav-tab">Consular Intel</a>
+        <a href="/passport-intelligence/" class="nav-tab">Passport Intel</a>
+        <a href="/access-control/" class="nav-tab">Access Control</a>
+        <a href="/access-submissions/" class="nav-tab">Submissions</a>
+        <a href="/dashboard-staff/#compliance" class="nav-tab">Compliance</a>
+      </nav>
+      <div class="header-search">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="search" placeholder="Search risk vectors, entities..." class="search-input">
+      </div>
+    </header>
+
+    <!-- Live Bar -->
+    <div class="live-bar">
+      <span class="live-label">Live Updates</span>
+      <div class="live-ticker">
+        <div class="live-ticker-track">
+          <span class="live-item"><span class="live-dot"></span> AI Training Terminal</span>
+          <span class="live-item"><span class="live-dot"></span> System ready for document vectorization</span>
+          <span class="live-item"><span class="live-dot"></span> AI Training Terminal</span>
+          <span class="live-item"><span class="live-dot"></span> System ready for document vectorization</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="/dashboard-staff/#global" class="sidebar-item" title="Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </a>
+          <a href="/access-control/" class="sidebar-item" title="Access Control">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </a>
+          <a href="/access-submissions/" class="sidebar-item" title="Submissions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </a>
+          <a href="/visa-refusal-trend/" class="sidebar-item" title="Refusal Trend">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </a>
+          <a href="/ai-training/" class="sidebar-item active" title="AI Training">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </a>
+          <a href="/api-config/" class="sidebar-item" title="API & Keys">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </a>
+          <a href="/api-docs/" target="_blank" rel="noopener" class="sidebar-item" title="API Docs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
+          </a>
+          <a href="/consular-intelligence/" class="sidebar-item" title="Consular Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+          <a href="/passport-intelligence/" class="sidebar-item" title="Passport Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18"/><circle cx="8" cy="13" r="1.5"/><path d="M12 12h6"/><path d="M12 15h4"/></svg>
+          </a>
+        </nav>
+        <a href="/dashboard-staff/#compliance" class="sidebar-item settings" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </a>
+        <a href="/login-access/" class="sidebar-item" title="Log out" id="logoutLink">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title-block">
+            <h1>Multi-Source Ingestion Terminal</h1>
+            <p class="page-subtitle">System ready for asynchronous document vectorization.</p>
+          </div>
+          <div class="summary-cards">
+            <div class="summary-card">
+              <span class="summary-label">Processing</span>
+              <span class="summary-value" id="processingCount">4</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Pending</span>
+              <span class="summary-value" id="pendingCount">12</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <!-- Ingestion Form -->
+          <section class="card ingestion-card">
+            <div class="ingestion-tabs">
+              <button type="button" class="ingestion-tab active" data-tab="url">
+                <span class="material-symbols-outlined">link</span>
+                URL Crawl
+              </button>
+              <button type="button" class="ingestion-tab" data-tab="pdf">
+                <span class="material-symbols-outlined">description</span>
+                PDF / DOCX
+              </button>
+              <button type="button" class="ingestion-tab" data-tab="text">
+                <span class="material-symbols-outlined">text_fields</span>
+                Raw Text
+              </button>
+              <button type="button" class="ingestion-tab" data-tab="api">
+                <span class="material-symbols-outlined">api</span>
+                API Connector
+              </button>
+            </div>
+            <div class="ingestion-form" id="ingestionForm">
+              <div class="form-group">
+                <label>Source Target URL</label>
+                <input type="url" class="form-input" placeholder="https://embassy-updates.gov/schen" value="https://embassy-updates.gov/schen">
+              </div>
+              <div class="form-group">
+                <label>Internal Label</label>
+                <input type="text" class="form-input" placeholder="e.g. Official Policy Q3 2024" value="Official Policy Q3 2024">
+              </div>
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" checked> Deep Crawl Subdirectories
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox"> Extract Metadata
+                </label>
+              </div>
+              <button type="button" class="btn-primary btn-queue">
+                <span class="material-symbols-outlined">add</span>
+                Queue Ingestion
+              </button>
+            </div>
+          </section>
+
+          <!-- Intelligence News Feed -->
+          <aside class="card news-card">
+            <div class="news-header">
+              <h3>Intelligence News Feed</h3>
+              <span class="live-badge"><span class="live-dot-sm"></span> LIVE</span>
+            </div>
+            <ul class="news-list">
+              <li class="news-item alert-high">
+                <span class="news-time">14:22 UTC</span>
+                <span class="news-level">HIGH ALERT</span>
+                <strong class="news-title">Schengen Visa Policy Shift — Q3 Updates</strong>
+                <p class="news-desc">Mandatory biometric verification for all Schengen applicants effective Oct 1.</p>
+              </li>
+              <li class="news-item alert-routine">
+                <span class="news-time">13:05 UTC</span>
+                <span class="news-level">ROUTINE</span>
+                <strong class="news-title">New Embassy Protocol: Ottawa</strong>
+                <p class="news-desc">Reduced processing times for work permit applications.</p>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Active Training Queue -->
+        <section class="card queue-card">
+          <div class="queue-header">
+            <h3>Active Training Queue</h3>
+            <div class="queue-stats">
+              <span class="queue-stat processing"><span id="queueProcessing">4</span> Processing</span>
+              <span class="queue-stat pending"><span id="queuePending">12</span> Pending</span>
+            </div>
+            <div class="queue-actions">
+              <button type="button" class="btn-outline">Flush Queue</button>
+              <button type="button" class="btn-outline">Export Report</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="queue-table">
+              <thead>
+                <tr>
+                  <th>Source ID</th>
+                  <th>Content Entity Detected</th>
+                  <th>Reliability Score</th>
+                  <th>Status / Progress</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="queueBody">
+                <tr class="queue-empty"><td colspan="5">Loading queue…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Live System Logs -->
+        <section class="card logs-card">
+          <div class="logs-header">
+            <h3>Live System Logs</h3>
+            <span class="logs-version">v4.0.2-stable-active</span>
+          </div>
+          <pre class="logs-console" id="logsConsole">[14:22:01] INFO  Connecting to https://embassy-updates.gov/schen
+[14:22:02] SUCCESS SSL Handshake complete
+[14:22:03] INFO  Ingesting content stream...
+[14:22:04] DEBUG Receiving payload, initializing tokenizer
+[14:22:05] INFO  Extracting entities: [visa_policy, biometric_data, south_asia]
+[14:22:06] WARN  Low confidence on entity: south_asia (0.62)
+[14:22:07] INFO  Starting vector distribution across nodes</pre>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer Status Bar -->
+    <footer class="terminal-footer">
+      <div class="footer-stat">
+        <span class="footer-label">GPU Load</span>
+        <div class="footer-bar"><div class="footer-bar-fill" id="gpuLoad" style="width:64%"></div></div>
+        <span class="footer-value">64%</span>
+      </div>
+      <div class="footer-stat">
+        <span class="footer-dot online"></span>
+        <span>Intelligence Engine: ONLINE</span>
+      </div>
+      <div class="footer-stat">
+        <span>API Latency: <strong>24ms</strong></span>
+      </div>
+      <div class="footer-copy">© 2025 Visaintel • AI Immigration Risk Intelligence</div>
+    </footer>
+  </div>
+
+  <script src="/shared/float-chat.js"></script>
+  <script src="/shared/live-updates.js"></script>
+  <script src="/shared/admin-nav.js"></script>
+  <script src="/ai-training/script.js"></script>
+</body>
+</html>

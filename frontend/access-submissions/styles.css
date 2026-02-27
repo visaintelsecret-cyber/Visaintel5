@@ -1,0 +1,242 @@
+/**
+ * Access Form Submissions — Search, filter, AI summary, AI alternatives
+ */
+
+.access-submissions .main-content {
+  background: #f8fafc;
+}
+
+.filter-bar {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 200px;
+}
+.filter-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+}
+.filter-input:focus {
+  outline: none;
+  border-color: #eab308;
+  box-shadow: 0 0 0 2px rgba(234,179,8,0.2);
+}
+.filter-select {
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+  color: #0f172a;
+  min-width: 140px;
+}
+.btn-apply, .btn-reset {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+.btn-apply {
+  background: #1e293b;
+  color: #fff;
+}
+.btn-apply:hover { background: #334155; }
+.btn-reset {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.btn-reset:hover { background: #e2e8f0; color: #0f172a; }
+
+.submissions-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.5rem;
+}
+@media (max-width: 1100px) {
+  .submissions-layout { grid-template-columns: 1fr; }
+}
+
+.submissions-table-panel {
+  overflow: hidden;
+}
+.submissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.submissions-table th,
+.submissions-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+.submissions-table th {
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  background: #f8fafc;
+}
+.submissions-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.submissions-table tbody tr:hover {
+  background: #f8fafc;
+}
+.submissions-table tbody tr.selected {
+  background: #fefce8;
+  border-left: 3px solid #eab308;
+}
+.submissions-table .empty-row td {
+  color: #94a3b8;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+.detail-panel {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+}
+.detail-placeholder {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+.detail-placeholder-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+  opacity: 0.6;
+}
+.detail-content {
+  padding: 0;
+}
+.detail-header {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.detail-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+}
+.detail-case-id {
+  font-size: 0.6875rem;
+  color: #64748b;
+  font-family: monospace;
+}
+.detail-section {
+  margin-bottom: 1.25rem;
+}
+.detail-section h4 {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin: 0 0 0.5rem 0;
+}
+.ai-summary {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #0f172a;
+  margin: 0;
+}
+.customer-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.choice-badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  background: #fefce8;
+  border: 1px solid #fde047;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #a16207;
+}
+.choice-embassy {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+.alternatives-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.alternatives-list li {
+  padding: 0.625rem 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+}
+.alternatives-list li strong {
+  display: block;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+.alternatives-list li .reason {
+  color: #64748b;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.alternatives-list li .match-score {
+  font-size: 0.6875rem;
+  color: #16a34a;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+.link-report {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ea580c;
+}
+.link-report:hover { text-decoration: underline; }
+
+.status-badge {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.status-badge.intake_pending { background: #fefce8; color: #a16207; }
+.status-badge.scoring_complete { background: #d1fae5; color: #047857; }
+.status-badge.heightened_review { background: #fff7ed; color: #ea580c; }
+.status-badge.outcome_logged { background: #e0e7ff; color: #4338ca; }

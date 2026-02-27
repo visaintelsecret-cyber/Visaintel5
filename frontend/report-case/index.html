@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Intelligence Report — Visaintel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="/report-case/styles.css">
+  <link rel="stylesheet" href="/shared/float-chat.css">
+</head>
+<body>
+  <div class="report-page report-premium">
+    <!-- Header — Matches dashboard-staff -->
+    <header class="report-header top-header">
+      <div class="header-brand">
+        <div class="brand">
+          <h1 class="brand-name">Visaintel</h1>
+          <p class="brand-tagline">Staff Command Center</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="/dashboard-staff/#global" class="nav-tab">Global View</a>
+        <a href="/visa-refusal-trend/" class="nav-tab">Refusal Trend</a>
+        <a href="/consular-intelligence/" class="nav-tab">Consular Intel</a>
+        <a href="/passport-intelligence/" class="nav-tab">Passport Intel</a>
+        <a href="/access-control/" class="nav-tab">Access Control</a>
+        <a href="/access-submissions/" class="nav-tab">Submissions</a>
+        <a href="/dashboard-staff/#compliance" class="nav-tab">Compliance</a>
+      </nav>
+      <div class="header-search">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="search" placeholder="Search Entity, Embassy, or Case ID..." class="search-input">
+      </div>
+      <a href="/login-access/" class="header-logout-link" id="logoutLink" title="Log out">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log out
+      </a>
+    </header>
+
+    <!-- Live Bar — Matches dashboard-staff -->
+    <div class="live-bar">
+      <span class="live-label">Live Updates</span>
+      <div class="live-ticker">
+        <div class="live-ticker-track">
+          <span class="live-item"><span class="live-dot"></span> Executive Risk Report</span>
+          <span class="live-item"><span class="live-dot"></span> Executive Risk Report</span>
+          <span class="live-item"><span class="live-dot"></span> Executive Risk Report</span>
+          <span class="live-item"><span class="live-dot"></span> Executive Risk Report</span>
+        </div>
+      </div>
+    </div>
+
+    <main class="report-main">
+      <div class="report-layout">
+        <!-- Full-width header -->
+        <div class="report-header-area">
+          <nav class="breadcrumbs">
+            <a href="/dashboard-staff/">DASHBOARD</a>
+            <span class="breadcrumb-sep">›</span>
+            <a href="/access-submissions/">SUBMISSIONS</a>
+            <span class="breadcrumb-sep">›</span>
+            <span id="breadcrumbApplicant">—</span>
+            <span class="breadcrumb-sep">/</span>
+            <span id="breadcrumbId">ID #—</span>
+          </nav>
+          <div class="report-title-row">
+            <div>
+              <h2 class="report-title">Executive Risk Report: <span id="reportApplicantName">—</span></h2>
+              <div class="report-meta">
+                <span class="meta-item"><span class="material-symbols-outlined meta-icon">calendar_today</span>Last Updated: <span id="reportLastUpdated">—</span></span>
+                <span class="meta-item"><span class="material-symbols-outlined meta-icon">fitness_center</span>Profile Strength: <span id="profileStrength" class="profile-strength">—</span></span>
+              </div>
+            </div>
+            <div class="report-header-actions">
+              <a href="#" class="btn-download-pdf" id="btnEmailSummary" hidden title="View the email sent to the applicant">
+                <span class="material-symbols-outlined">mail</span>
+                View Email Summary
+              </a>
+              <button type="button" class="btn-download-pdf" id="btnDownloadPdf">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column: Report Content -->
+        <div class="report-content">
+          <!-- AI Executive Summary -->
+          <section class="panel summary-panel">
+            <h3 class="section-title section-badge"><span class="material-symbols-outlined">insights</span>AI Executive Summary</h3>
+            <div class="summary-grid">
+              <div class="summary-text">
+                <div class="officer-summary" id="officerSummary">
+                  <div class="officer-header">
+                    <span class="officer-ref">CONSULAR ASSESSMENT</span>
+                    <span class="officer-decision" id="officerDecision">—</span>
+                  </div>
+                  <div class="officer-body" id="aiSummaryText">
+                    <p>Loading assessment data…</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Core Metrics -->
+          <section class="panel metrics-panel">
+            <h3 class="section-title">Core Assessment Metrics</h3>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <span class="metric-icon-right material-symbols-outlined">stacked_bar_chart</span>
+                <div class="metric-content">
+                  <div class="metric-value" id="metricFinancial">—</div>
+                  <div class="metric-bar"><div class="metric-bar-fill" id="metricFinancialBar"></div></div>
+                  <div class="metric-desc">Financial Strength</div>
+                </div>
+              </div>
+              <div class="metric-card">
+                <span class="metric-icon-right material-symbols-outlined">work</span>
+                <div class="metric-content">
+                  <div class="metric-value metric-green" id="metricEmployment">—</div>
+                  <div class="metric-detail" id="metricEmploymentDetail"></div>
+                  <div class="metric-desc">Employment</div>
+                </div>
+              </div>
+              <div class="metric-card">
+                <span class="metric-icon-right material-symbols-outlined">flight</span>
+                <div class="metric-content">
+                  <div class="metric-value metric-blue" id="metricTravel">—</div>
+                  <div class="metric-detail" id="metricTravelDetail"></div>
+                  <div class="metric-desc">Travel Credibility</div>
+                </div>
+              </div>
+              <div class="metric-card">
+                <span class="metric-icon-right material-symbols-outlined">account_balance</span>
+                <div class="metric-content">
+                  <div class="metric-value metric-orange" id="metricEmbassy">—</div>
+                  <div class="metric-bar metric-bar-segments"><div class="metric-segment" id="embassySeg1"></div><div class="metric-segment" id="embassySeg2"></div><div class="metric-segment" id="embassySeg3"></div><div class="metric-segment" id="embassySeg4"></div><div class="metric-segment" id="embassySeg5"></div></div>
+                  <div class="metric-desc">Embassy Strictness</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Probability of Success & Embassy Insights -->
+          <div class="insights-grid">
+            <section class="panel success-panel">
+              <h3 class="section-title">Probability of Success</h3>
+              <div class="success-gauge-wrap">
+                <div class="success-gauge" id="successGauge">
+                  <div class="success-gauge-ring"></div>
+                  <div class="success-gauge-center">
+                    <span class="success-pct" id="successPct">—</span>
+                    <span class="success-label" id="successLabel">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="success-metrics">
+                <div class="success-metric">
+                  <span class="success-metric-label">Documentation Quality</span>
+                  <div class="success-metric-bar"><div class="success-metric-fill" id="docQualityBar"></div></div>
+                  <span class="success-metric-rating" id="docQualityRating">—</span>
+                </div>
+                <div class="success-metric">
+                  <span class="success-metric-label">Category Fit</span>
+                  <div class="success-metric-bar"><div class="success-metric-fill" id="categoryFitBar"></div></div>
+                  <span class="success-metric-rating" id="categoryFitRating">—</span>
+                </div>
+              </div>
+            </section>
+            <section class="panel embassy-insights-panel">
+              <h3 class="section-title">Embassy Insights</h3>
+              <div class="embassy-insights-list">
+                <div class="embassy-insight">
+                  <span class="embassy-icon-wrap"><span class="material-symbols-outlined">schedule</span></span>
+                  <div class="embassy-insight-content">
+                    <span class="embassy-insight-label">Est. Processing</span>
+                    <span class="embassy-insight-value" id="estProcessing">14–21 Business Days</span>
+                  </div>
+                </div>
+                <div class="embassy-insight">
+                  <span class="embassy-icon-wrap"><span class="material-symbols-outlined">verified</span></span>
+                  <div class="embassy-insight-content">
+                    <span class="embassy-insight-label">Approval Rate</span>
+                    <span class="embassy-insight-value" id="approvalRate">88.4% (Business Class)</span>
+                  </div>
+                </div>
+                <div class="embassy-insight">
+                  <span class="embassy-icon-wrap"><span class="material-symbols-outlined">payments</span></span>
+                  <div class="embassy-insight-content">
+                    <span class="embassy-insight-label">Consular Fees</span>
+                    <span class="embassy-insight-value" id="consularFees">£190.00 GBP</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Identified Risk Flags -->
+          <section class="panel flags-panel">
+            <h3 class="section-title">
+              <span class="material-symbols-outlined flag-icon">flag</span>
+              Identified Risk Flags
+              <span class="flags-count" id="flagsCount">0 ACTIVE INDICATORS</span>
+            </h3>
+            <div class="flags-list" id="flagsList">
+              <p class="flags-empty">No risk flags identified.</p>
+            </div>
+          </section>
+
+          <!-- Full Data Sections -->
+          <section class="panel data-panel">
+            <div class="data-panel-header">
+              <h3 class="section-title">Submitted Application Data</h3>
+              <div class="data-panel-actions">
+                <button type="button" class="data-expand-btn" id="expandAllData">Expand all</button>
+                <button type="button" class="data-expand-btn" id="collapseAllData">Collapse all</button>
+              </div>
+            </div>
+            <div class="data-sections" id="dataSections">
+              <div class="data-block" data-collapsed="false">
+                <button type="button" class="data-block-toggle" aria-expanded="true">
+                  <span class="material-symbols-outlined toggle-icon">expand_more</span>
+                  <h4>Identity & Profile</h4>
+                </button>
+                <div class="data-block-content"><div class="data-grid" id="dataIdentity"></div></div>
+              </div>
+              <div class="data-block" data-collapsed="true">
+                <button type="button" class="data-block-toggle" aria-expanded="false">
+                  <span class="material-symbols-outlined toggle-icon">expand_more</span>
+                  <h4>Passport & Biometrics</h4>
+                </button>
+                <div class="data-block-content"><div class="data-grid" id="dataPassport"></div></div>
+              </div>
+              <div class="data-block" data-collapsed="true">
+                <button type="button" class="data-block-toggle" aria-expanded="false">
+                  <span class="material-symbols-outlined toggle-icon">expand_more</span>
+                  <h4>Family & Ties</h4>
+                </button>
+                <div class="data-block-content"><div class="data-grid" id="dataFamily"></div></div>
+              </div>
+              <div class="data-block" data-collapsed="true">
+                <button type="button" class="data-block-toggle" aria-expanded="false">
+                  <span class="material-symbols-outlined toggle-icon">expand_more</span>
+                  <h4>Travel & Security</h4>
+                </button>
+                <div class="data-block-content"><div class="data-grid" id="dataTravel"></div></div>
+              </div>
+              <div class="data-block" data-collapsed="true">
+                <button type="button" class="data-block-toggle" aria-expanded="false">
+                  <span class="material-symbols-outlined toggle-icon">expand_more</span>
+                  <h4>Financial & Employment</h4>
+                </button>
+                <div class="data-block-content"><div class="data-grid" id="dataFinancial"></div></div>
+              </div>
+              <div class="data-block" data-collapsed="true">
+                <button type="button" class="data-block-toggle" aria-expanded="false">
+                  <span class="material-symbols-outlined toggle-icon">expand_more</span>
+                  <h4>Documents</h4>
+                </button>
+                <div class="data-block-content"><div class="data-grid" id="dataDocuments"></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Panel — AI Suggestions, Priority Tasks, Expert Tips, Professional Review -->
+        <aside class="report-sidebar">
+          <!-- Card 0: AI Suggestions — Alternate visa types & countries matching applicant -->
+          <div class="sidebar-card ai-suggestions-card" id="aiSuggestionsCard">
+            <h4 class="suggestions-header"><span class="material-symbols-outlined">travel_explore</span>AI Suggestions for This Applicant</h4>
+            <p class="suggestions-subtitle">Alternate visa types and countries that match the assessment profile</p>
+            <div class="suggestions-loading" id="aiSuggestionsLoading">Loading AI suggestions…</div>
+            <div class="suggestions-content" id="aiSuggestionsContent" hidden>
+              <div class="suggestion-section">
+                <h5>Customer's Choice</h5>
+                <div class="customer-choice-badge" id="suggestionCustomerChoice">—</div>
+              </div>
+              <div class="suggestion-section">
+                <h5>Suggested Visa Types</h5>
+                <ul class="suggestions-list" id="suggestionVisaTypes"></ul>
+              </div>
+              <div class="suggestion-section">
+                <h5>Suggested Countries</h5>
+                <ul class="suggestions-list" id="suggestionCountries"></ul>
+              </div>
+              <div class="suggestion-section">
+                <h5>Opportunities</h5>
+                <ul class="suggestions-list" id="suggestionOpportunities"></ul>
+              </div>
+            </div>
+          </div>
+          <!-- Card 1: Priority Tasks -->
+          <div class="sidebar-card priority-tasks-card">
+            <h4 class="tasks-header"><span class="material-symbols-outlined">priority_high</span>Priority Tasks</h4>
+            <ul class="priority-tasks-list">
+              <li class="priority-task">
+                <span class="task-num">01</span>
+                <div class="task-content">
+                  <span class="task-title">Upload Address Proof</span>
+                  <span class="task-deadline">Deadline: Today, 5:00 PM</span>
+                </div>
+              </li>
+              <li class="priority-task">
+                <span class="task-num">02</span>
+                <div class="task-content">
+                  <span class="task-title">Update CV Details</span>
+                  <span class="task-deadline">Explain gap in employment</span>
+                </div>
+              </li>
+              <li class="priority-task">
+                <span class="task-num">03</span>
+                <div class="task-content">
+                  <span class="task-title">Download Summary</span>
+                  <span class="task-deadline">For legal consultation</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <!-- Card 2: Expert Tips -->
+          <div class="sidebar-card expert-tips-card">
+            <h4 class="tips-header"><span class="material-symbols-outlined">lightbulb</span>Expert Tips</h4>
+            <div class="expert-tips-list">
+              <blockquote class="expert-tip">"Ensure that all financial statements are original PDFs directly from your banking portal. Scanned copies can trigger automated 'Integrity' flags."</blockquote>
+              <blockquote class="expert-tip">"A jurisdictional shift is best handled with a notarized lease agreement or utility bills from the last six consecutive months."</blockquote>
+            </div>
+            <a href="#" class="tips-link" id="btnViewAllTips">View All Tips</a>
+          </div>
+          <!-- Card 3: Risk Mitigation -->
+          <div class="sidebar-card professional-review-card">
+            <h4 class="review-title">Risk Mitigation</h4>
+            <p class="review-desc">Review strategies and actions to address identified risks and strengthen your application.</p>
+            <a href="#risk-mitigation" class="review-cta" id="btnViewRiskMitigation">View Risk Mitigation</a>
+          </div>
+          <!-- Card 4: Log Embassy Outcome (staff only, when case ready) -->
+          <div class="sidebar-card outcome-card" id="outcomeCard" hidden>
+            <h4 class="outcome-header"><span class="material-symbols-outlined">assignment_turned_in</span>Log Embassy Outcome</h4>
+            <p class="outcome-desc">Record consultant strategy and embassy decision. Feeds back into intelligence dataset.</p>
+            <form id="outcomeForm" class="outcome-form">
+              <div class="form-group">
+                <label for="consultantStrategy">Consultant Final Strategy</label>
+                <textarea id="consultantStrategy" class="form-textarea" rows="3" placeholder="Brief strategy notes before embassy submission..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="embassyDecision">Embassy Decision <span class="required">*</span></label>
+                <select id="embassyDecision" class="form-select" required>
+                  <option value="">Select…</option>
+                  <option value="approved">Approved</option>
+                  <option value="refused">Refused</option>
+                </select>
+              </div>
+              <div class="form-group" id="refusalCodeGroup" hidden>
+                <label for="refusalCode">Refusal Code</label>
+                <input type="text" id="refusalCode" class="form-input" placeholder="e.g. 214(b)">
+              </div>
+              <button type="submit" class="btn-outcome" id="btnLogOutcome">
+                <span class="material-symbols-outlined">check_circle</span>
+                Log Outcome & Lock Case
+              </button>
+            </form>
+            <p class="outcome-note" id="outcomeNote" hidden>Outcome logged. Case locked. <a href="#" id="emailSummaryLink" class="outcome-email-link">View Email Summary</a></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="report-footer">
+      © 2025 Visaintel • CONFIDENTIAL EXECUTIVE INTELLIGENCE REPORT
+    </footer>
+  </div>
+  <script src="/shared/float-chat.js"></script>
+  <script src="/shared/live-updates.js"></script>
+  <script src="/report-case/script.js"></script>
+</body>
+</html>

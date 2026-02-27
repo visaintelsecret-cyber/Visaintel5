@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Assessment — Visaintel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#e5b43c",
+            "primary-light": "#f0c75c",
+            "primary-dark": "#c9972e",
+            "background-light": "#f8f9fc",
+            "background-dark": "#1c212b",
+            "cream": "#f5f6fa",
+            "charcoal": "#1c212b",
+            "header-dark": "#1c212b",
+            "accent-yellow": "#e5b43c",
+            "status-ok": "#22c55e",
+            "status-warn": "#f59e0b",
+            "status-info": "#64748b",
+            "status-ai": "#e5b43c",
+          },
+          fontFamily: { display: ["Plus Jakarta Sans", "system-ui", "sans-serif"] },
+          boxShadow: {
+            premium: "0 4px 24px -4px rgba(0,0,0,0.08), 0 8px 24px -4px rgba(0,0,0,0.04)",
+            "premium-lg": "0 12px 40px -8px rgba(0,0,0,0.12), 0 24px 48px -12px rgba(0,0,0,0.06)",
+            "premium-glow": "0 0 20px rgba(229,180,60,0.15)",
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/assessment-cust/styles.css?v=4">
+</head>
+<body class="assessment-premium">
+  <div class="relative flex min-h-screen flex-col overflow-x-hidden">
+    <!-- Premium background -->
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-cream via-background-light to-slate-100/80"></div>
+    <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(229,180,60,0.06)_0%,_transparent_50%)]"></div>
+    <div class="fixed inset-0 -z-10 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%239C92AC\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
+
+    <!-- Header -->
+    <header class="header-premium" id="mainHeader">
+      <div class="flex items-center shrink-0 mr-8 lg:mr-12">
+        <div class="flex flex-col leading-tight">
+          <span class="text-sm font-bold text-charcoal tracking-tight">Visaintel</span>
+          <span class="text-[10px] font-medium text-slate-500 tracking-wide">Risk Intelligence Platform</span>
+        </div>
+      </div>
+      <div class="flex-1 flex justify-center min-w-0 px-2">
+        <nav class="flex items-center justify-center gap-1 sm:gap-2 bg-white/60 backdrop-blur-xl rounded-full px-2 sm:px-3 py-1.5 border border-white/80 overflow-x-auto scrollbar-hide" id="stepNav">
+          <a class="step-link" href="#" data-step="1">01 Identity</a>
+          <a class="step-link" href="#" data-step="2">02 Biometrics</a>
+          <a class="step-link" href="#" data-step="3">03 Family</a>
+          <a class="step-link" href="#" data-step="4">04 Travel</a>
+          <a class="step-link" href="#" data-step="5">05 Documents</a>
+          <a class="step-link" href="#" data-step="6">06 Review</a>
+        </nav>
+      </div>
+      <div class="flex-1 shrink-0"></div>
+    </header>
+
+    <main class="flex-1 px-4 lg:px-20 py-8 md:py-12">
+      <!-- Step 1: Deep Identity & Profile -->
+      <div class="assessment-step max-w-[1200px] mx-auto" data-step="1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 order-2 lg:order-1">
+            <div class="intake-sidebar">
+              <div class="mb-6">
+                <h3 class="text-xs tracking-widest text-primary font-bold mb-1">Current intake</h3>
+                <p class="text-xl font-bold">Step 01: Identity</p>
+              </div>
+              <nav class="flex flex-col gap-3">
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white w-full text-left" data-nav-step="1">
+                  <span class="material-symbols-outlined">badge</span>
+                  <p class="text-sm font-bold">Identity</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="2">
+                  <span class="material-symbols-outlined">fingerprint</span>
+                  <p class="text-sm font-medium">Biometrics</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="3">
+                  <span class="material-symbols-outlined">group</span>
+                  <p class="text-sm font-medium">Family</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="4">
+                  <span class="material-symbols-outlined">flight</span>
+                  <p class="text-sm font-medium">Travel</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="5">
+                  <span class="material-symbols-outlined">folder</span>
+                  <p class="text-sm font-medium">Documents</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="6">
+                  <span class="material-symbols-outlined">fact_check</span>
+                  <p class="text-sm font-medium">Review</p>
+                </button>
+              </nav>
+              <div class="mt-8 pt-6 border-t border-primary/10">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-slate-500">Completion</span>
+                  <span class="text-xs font-bold text-primary">20%</span>
+                </div>
+                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 25%;"></div>
+                </div>
+                <p class="mt-3 text-[10px] text-slate-400 leading-tight">Verification density: High. All data cross-referenced with global registries.</p>
+              </div>
+            </div>
+          </aside>
+          <div class="lg:col-span-9 order-1 lg:order-2">
+        <div class="card-premium progress-card mb-8">
+          <h3 class="text-lg font-bold text-charcoal tracking-wide">STEP 01: DEEP IDENTITY & PROFILE</h3>
+          <div class="flex justify-between items-end mt-3">
+            <p class="text-primary font-bold text-sm">25.00% COMPLETED</p>
+          </div>
+          <div class="progress-bar-premium mt-3">
+            <div class="progress-fill" style="width: 25%;"></div>
+          </div>
+          <p class="text-slate-500 text-xs font-medium flex items-center gap-2 mt-4">
+            <span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+            BIOMETRIC ALIGNMENT IN PROGRESS
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Personal Identification -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <h2 class="text-xl font-bold tracking-tight">Personal Identification</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Surnames</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="As shown in passport" type="text" data-review="surnames"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Given Names</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="As shown in passport" type="text" data-review="givenNames"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Full Name in Native Alphabet</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Enter 'Does Not Apply' if not applicable" type="text" data-review="fullNameAlt"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Telecode Name</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="For Hanzi, Kanji, etc." type="text" data-review="telecodeName"/>
+              </label>
+              <label class="flex flex-col gap-2 md:col-span-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Other Names Used</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Maiden, professional, or religious aliases" type="text" data-review="alias"/>
+              </label>
+            </div>
+          </section>
+
+          <!-- Birth & Legal Status -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <h2 class="text-xl font-bold tracking-tight">Birth & Legal Status</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Sex</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="sex">
+                  <option value="">Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Date of Birth</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="date" data-review="dob"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Place of Birth (City)</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="E.g. Berlin" type="text" data-review="placeOfBirth"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Country of Birth</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="countryOfBirth">
+                  <option value="">Select country</option>
+                  <option>Nigeria</option>
+                  <option>Afghanistan</option>
+                  <option>Albania</option>
+                  <option>Algeria</option>
+                  <option>Andorra</option>
+                  <option>Angola</option>
+                  <option>Antigua and Barbuda</option>
+                  <option>Argentina</option>
+                  <option>Armenia</option>
+                  <option>Australia</option>
+                  <option>Austria</option>
+                  <option>Azerbaijan</option>
+                  <option>Bahamas</option>
+                  <option>Bahrain</option>
+                  <option>Bangladesh</option>
+                  <option>Barbados</option>
+                  <option>Belarus</option>
+                  <option>Belgium</option>
+                  <option>Belize</option>
+                  <option>Benin</option>
+                  <option>Bhutan</option>
+                  <option>Bolivia</option>
+                  <option>Bosnia and Herzegovina</option>
+                  <option>Botswana</option>
+                  <option>Brazil</option>
+                  <option>Brunei</option>
+                  <option>Bulgaria</option>
+                  <option>Burkina Faso</option>
+                  <option>Burundi</option>
+                  <option>Cambodia</option>
+                  <option>Cameroon</option>
+                  <option>Canada</option>
+                  <option>Cape Verde</option>
+                  <option>Central African Republic</option>
+                  <option>Chad</option>
+                  <option>Chile</option>
+                  <option>China</option>
+                  <option>Colombia</option>
+                  <option>Comoros</option>
+                  <option>Congo</option>
+                  <option>Costa Rica</option>
+                  <option>Croatia</option>
+                  <option>Cuba</option>
+                  <option>Cyprus</option>
+                  <option>Czech Republic</option>
+                  <option>Denmark</option>
+                  <option>Djibouti</option>
+                  <option>Dominica</option>
+                  <option>Dominican Republic</option>
+                  <option>Ecuador</option>
+                  <option>Egypt</option>
+                  <option>El Salvador</option>
+                  <option>Equatorial Guinea</option>
+                  <option>Eritrea</option>
+                  <option>Estonia</option>
+                  <option>Eswatini</option>
+                  <option>Ethiopia</option>
+                  <option>Fiji</option>
+                  <option>Finland</option>
+                  <option>France</option>
+                  <option>Gabon</option>
+                  <option>Gambia</option>
+                  <option>Georgia</option>
+                  <option>Germany</option>
+                  <option>Ghana</option>
+                  <option>Greece</option>
+                  <option>Grenada</option>
+                  <option>Guatemala</option>
+                  <option>Guinea</option>
+                  <option>Guinea-Bissau</option>
+                  <option>Guyana</option>
+                  <option>Haiti</option>
+                  <option>Honduras</option>
+                  <option>Hungary</option>
+                  <option>Iceland</option>
+                  <option>India</option>
+                  <option>Indonesia</option>
+                  <option>Iran</option>
+                  <option>Iraq</option>
+                  <option>Ireland</option>
+                  <option>Israel</option>
+                  <option>Italy</option>
+                  <option>Jamaica</option>
+                  <option>Japan</option>
+                  <option>Jordan</option>
+                  <option>Kazakhstan</option>
+                  <option>Kenya</option>
+                  <option>Kiribati</option>
+                  <option>Kuwait</option>
+                  <option>Kyrgyzstan</option>
+                  <option>Laos</option>
+                  <option>Latvia</option>
+                  <option>Lebanon</option>
+                  <option>Lesotho</option>
+                  <option>Liberia</option>
+                  <option>Libya</option>
+                  <option>Liechtenstein</option>
+                  <option>Lithuania</option>
+                  <option>Luxembourg</option>
+                  <option>Madagascar</option>
+                  <option>Malawi</option>
+                  <option>Malaysia</option>
+                  <option>Maldives</option>
+                  <option>Mali</option>
+                  <option>Malta</option>
+                  <option>Marshall Islands</option>
+                  <option>Mauritania</option>
+                  <option>Mauritius</option>
+                  <option>Mexico</option>
+                  <option>Micronesia</option>
+                  <option>Moldova</option>
+                  <option>Monaco</option>
+                  <option>Mongolia</option>
+                  <option>Montenegro</option>
+                  <option>Morocco</option>
+                  <option>Mozambique</option>
+                  <option>Myanmar</option>
+                  <option>Namibia</option>
+                  <option>Nauru</option>
+                  <option>Nepal</option>
+                  <option>Netherlands</option>
+                  <option>New Zealand</option>
+                  <option>Nicaragua</option>
+                  <option>Niger</option>
+                  <option>North Korea</option>
+                  <option>North Macedonia</option>
+                  <option>Norway</option>
+                  <option>Oman</option>
+                  <option>Pakistan</option>
+                  <option>Palau</option>
+                  <option>Palestine</option>
+                  <option>Panama</option>
+                  <option>Papua New Guinea</option>
+                  <option>Paraguay</option>
+                  <option>Peru</option>
+                  <option>Philippines</option>
+                  <option>Poland</option>
+                  <option>Portugal</option>
+                  <option>Qatar</option>
+                  <option>Romania</option>
+                  <option>Russia</option>
+                  <option>Rwanda</option>
+                  <option>Saint Kitts and Nevis</option>
+                  <option>Saint Lucia</option>
+                  <option>Saint Vincent and the Grenadines</option>
+                  <option>Samoa</option>
+                  <option>San Marino</option>
+                  <option>Sao Tome and Principe</option>
+                  <option>Saudi Arabia</option>
+                  <option>Senegal</option>
+                  <option>Serbia</option>
+                  <option>Seychelles</option>
+                  <option>Sierra Leone</option>
+                  <option>Singapore</option>
+                  <option>Slovakia</option>
+                  <option>Slovenia</option>
+                  <option>Solomon Islands</option>
+                  <option>Somalia</option>
+                  <option>South Africa</option>
+                  <option>South Korea</option>
+                  <option>South Sudan</option>
+                  <option>Spain</option>
+                  <option>Sri Lanka</option>
+                  <option>Sudan</option>
+                  <option>Suriname</option>
+                  <option>Sweden</option>
+                  <option>Switzerland</option>
+                  <option>Syria</option>
+                  <option>Taiwan</option>
+                  <option>Tajikistan</option>
+                  <option>Tanzania</option>
+                  <option>Thailand</option>
+                  <option>Timor-Leste</option>
+                  <option>Togo</option>
+                  <option>Tonga</option>
+                  <option>Trinidad and Tobago</option>
+                  <option>Tunisia</option>
+                  <option>Turkey</option>
+                  <option>Turkmenistan</option>
+                  <option>Tuvalu</option>
+                  <option>Uganda</option>
+                  <option>Ukraine</option>
+                  <option>United Arab Emirates</option>
+                  <option>United Kingdom</option>
+                  <option>United States</option>
+                  <option>Uruguay</option>
+                  <option>Uzbekistan</option>
+                  <option>Vanuatu</option>
+                  <option>Vatican City</option>
+                  <option>Venezuela</option>
+                  <option>Vietnam</option>
+                  <option>Yemen</option>
+                  <option>Zambia</option>
+                  <option>Zimbabwe</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Current Nationality</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="text" data-review="nationality"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Secondary Citizenship</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="If applicable" type="text" data-review="secondaryCitizenship"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">National ID (e.g. NIN)</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="If applicable" type="text" data-review="nationalId"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Marital Status</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="maritalStatus">
+                  <option>Single</option>
+                  <option>Married</option>
+                  <option>Civil Partnership</option>
+                  <option>Divorced</option>
+                  <option>Widowed</option>
+                  <option>Legally Separated</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Contact & Address -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <h2 class="text-xl font-bold tracking-tight">Contact & Address</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label class="flex flex-col gap-2 md:col-span-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Home Address</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Street, City, State/Province, Postal Code, Country" type="text" data-review="homeAddress"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Primary Phone</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Primary number" type="tel" data-review="phonePrimary"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Secondary Phone</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Secondary number" type="tel" data-review="phoneSecondary"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Work Phone</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Work number (last 5 years)" type="tel" data-review="phoneWork"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Email Address</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="All used in last 5 years" type="email" data-review="email"/>
+              </label>
+            </div>
+          </section>
+
+          <!-- Digital Footprint -->
+          <section class="card-premium card-featured">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <h2 class="text-xl font-bold tracking-tight">Digital Footprint</h2>
+            </div>
+            <p class="text-slate-500 text-xs mb-6 italic">List all social media accounts, professional platforms, and public identifiers from the last 5 years.</p>
+            <div class="space-y-4" id="social-media-container">
+              <div class="flex flex-wrap md:flex-nowrap gap-4 items-end platform-row">
+                <label class="flex flex-col gap-2 w-full md:w-1/3">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Platform</span>
+                  <select class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" data-review-platform="platform">
+                    <option>LinkedIn</option>
+                    <option>X (Twitter)</option>
+                    <option>Facebook</option>
+                    <option>Instagram</option>
+                    <option>GitHub</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-2 w-full md:flex-1">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Identifier / Handle</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" placeholder="@username or profile URL" type="text" data-review-platform="handle"/>
+                </label>
+                <button type="button" class="btn-remove-platform flex size-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 hover:text-red-500 transition-colors">
+                  <span class="material-symbols-outlined text-xl">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="mt-6">
+              <button type="button" id="btnAddPlatform" class="flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg font-bold text-xs uppercase tracking-widest transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Add Platform
+              </button>
+            </div>
+          </section>
+
+          <!-- Work -->
+          <section class="card-premium card-featured">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <h2 class="text-xl font-bold tracking-tight">Work</h2>
+            </div>
+            <p class="text-slate-500 text-xs mb-6 italic">Employment history. Select Employed, Self-employed, Business Person, or Hybrid (both).</p>
+            <div class="space-y-4" id="work-container">
+              <div class="work-row flex flex-wrap gap-4 items-end p-4 rounded-lg border border-primary/10 bg-background-light/50">
+                <label class="flex flex-col gap-2 w-full md:w-48">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Employment Type</span>
+                  <select class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" data-review-work="employmentType">
+                    <option value="">Select</option>
+                    <option>Employed</option>
+                    <option>Self-employed</option>
+                    <option>Business Person</option>
+                    <option>Hybrid (Both)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-2 flex-1 min-w-[180px]">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Employer Name</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" placeholder="Employer name" type="text" data-review-work="name"/>
+                </label>
+                <label class="flex flex-col gap-2 w-full md:w-36">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Start Date</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" type="date" data-review-work="startDate"/>
+                </label>
+                <label class="flex flex-col gap-2 w-full md:w-32">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Salary</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" placeholder="e.g. 150000" type="text" data-review-work="salary"/>
+                </label>
+                <button type="button" class="btn-remove-work flex size-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 hover:text-red-500 transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-xl">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="mt-6">
+              <button type="button" id="btnAddWork" class="flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg font-bold text-xs uppercase tracking-widest transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Add Work
+              </button>
+            </div>
+          </section>
+
+          <!-- Education -->
+          <section class="card-premium card-featured">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <h2 class="text-xl font-bold tracking-tight">Education</h2>
+            </div>
+            <p class="text-slate-500 text-xs mb-6 italic">Schools, universities, and degrees.</p>
+            <div class="space-y-4" id="education-container">
+              <div class="education-row flex flex-wrap gap-4 items-end p-4 rounded-lg border border-primary/10 bg-background-light/50">
+                <label class="flex flex-col gap-2 flex-1 min-w-[180px]">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">School / Institution</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" placeholder="School or university name" type="text" data-review-edu="name"/>
+                </label>
+                <label class="flex flex-col gap-2 w-full md:w-40">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Degree / Qualification</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" placeholder="e.g. B.Sc., MBA" type="text" data-review-edu="degree"/>
+                </label>
+                <label class="flex flex-col gap-2 w-full md:w-36">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Start Date</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" type="date" data-review-edu="startDate"/>
+                </label>
+                <label class="flex flex-col gap-2 w-full md:w-36">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">End Date</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" type="date" data-review-edu="endDate"/>
+                </label>
+                <button type="button" class="btn-remove-education flex size-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 hover:text-red-500 transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-xl">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="mt-6">
+              <button type="button" id="btnAddEducation" class="flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg font-bold text-xs uppercase tracking-widest transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Add Education
+              </button>
+            </div>
+          </section>
+
+          <!-- Training -->
+          <section class="card-premium card-featured">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <h2 class="text-xl font-bold tracking-tight">Training</h2>
+            </div>
+            <p class="text-slate-500 text-xs mb-6 italic">Professional certifications, courses, and training programs.</p>
+            <div class="space-y-4" id="training-container">
+              <div class="training-row flex flex-wrap gap-4 items-end p-4 rounded-lg border border-primary/10 bg-background-light/50">
+                <label class="flex flex-col gap-2 flex-1 min-w-[180px]">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Training / Certification</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" placeholder="e.g. PMP, AWS Certified" type="text" data-review-train="name"/>
+                </label>
+                <label class="flex flex-col gap-2 flex-1 min-w-[180px]">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Institution / Provider</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" placeholder="Training provider" type="text" data-review-train="institution"/>
+                </label>
+                <label class="flex flex-col gap-2 w-full md:w-36">
+                  <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Date</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary" type="date" data-review-train="date"/>
+                </label>
+                <button type="button" class="btn-remove-training flex size-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 hover:text-red-500 transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-xl">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="mt-6">
+              <button type="button" id="btnAddTraining" class="flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg font-bold text-xs uppercase tracking-widest transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Add Training
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="action-bar">
+          <div class="action-bar-left">
+            <button type="button" class="btn-save-draft btn-premium btn-secondary">SAVE DRAFT</button>
+          </div>
+          <div class="action-bar-right">
+            <button type="button" class="btn-next btn-premium btn-primary flex items-center gap-2" data-next="2">NEXT STEP</button>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Biometrics & Passport -->
+      <div class="assessment-step max-w-[1200px] mx-auto hidden" data-step="2">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 order-2 lg:order-1">
+            <div class="intake-sidebar">
+              <div class="mb-6">
+                <h3 class="text-xs tracking-widest text-primary font-bold mb-1">Current intake</h3>
+                <p class="text-xl font-bold">Step 02: Biometrics</p>
+              </div>
+              <nav class="flex flex-col gap-3">
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="1">
+                  <span class="material-symbols-outlined">badge</span>
+                  <p class="text-sm font-medium">Identity</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white w-full text-left" data-nav-step="2">
+                  <span class="material-symbols-outlined">fingerprint</span>
+                  <p class="text-sm font-bold">Biometrics</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="3">
+                  <span class="material-symbols-outlined">group</span>
+                  <p class="text-sm font-medium">Family</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="4">
+                  <span class="material-symbols-outlined">flight</span>
+                  <p class="text-sm font-medium">Travel</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="5">
+                  <span class="material-symbols-outlined">folder</span>
+                  <p class="text-sm font-medium">Documents</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="6">
+                  <span class="material-symbols-outlined">fact_check</span>
+                  <p class="text-sm font-medium">Review</p>
+                </button>
+              </nav>
+              <div class="mt-8 pt-6 border-t border-primary/10">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-slate-500">Completion</span>
+                  <span class="text-xs font-bold text-primary">40%</span>
+                </div>
+                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 40%;"></div>
+                </div>
+                <p class="mt-3 text-[10px] text-slate-400 leading-tight">Verification density: High. All data cross-referenced with global registries.</p>
+              </div>
+            </div>
+          </aside>
+          <div class="lg:col-span-9 order-1 lg:order-2">
+        <div class="card-premium progress-card mb-8">
+          <h3 class="text-lg font-bold text-charcoal tracking-wide">STEP 02: BIOMETRICS & PASSPORT</h3>
+          <div class="flex justify-between items-end mt-3">
+            <p class="text-primary font-bold text-sm">40.00% COMPLETED</p>
+          </div>
+          <div class="progress-bar-premium mt-3">
+            <div class="progress-fill" style="width: 40%;"></div>
+          </div>
+          <p class="text-slate-500 text-xs font-medium flex items-center gap-2 mt-4">
+            <span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+            Provide your passport-style photograph and document details for identity verification.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Section 1: Passport photograph -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">1</span>
+              <h2 class="text-xl font-bold tracking-tight">Passport photograph</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-7">
+                <div class="border-2 border-dashed border-primary/30 rounded-xl p-10 flex flex-col items-center justify-center bg-background-light/50 hover:border-primary transition-colors cursor-pointer group" id="dropZone">
+                  <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl">face</span>
+                  </div>
+                  <h4 class="text-lg font-bold text-slate-900">Upload passport photograph</h4>
+                  <p class="text-xs text-slate-500 mt-2 text-center max-w-xs">Your face photo for biometric verification. JPEG or PNG, minimum 600×600px.</p>
+                  <input type="file" id="fileInput" accept="image/jpeg,image/png" class="hidden">
+                  <button type="button" class="btn-select-file mt-6 px-6 py-2 bg-primary text-background-dark font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-primary/90 transition-all">Select File</button>
+                </div>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/50">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="material-symbols-outlined text-primary text-lg">info</span>
+                    <span class="font-bold text-slate-800 text-sm">Photo guidelines</span>
+                  </div>
+                  <ul class="space-y-2 text-xs text-slate-600">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> Plain white or off-white background</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> Neutral facial expression</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> Full face, front view, eyes open</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> No glasses or headgear</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Passport details -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">2</span>
+              <h2 class="text-xl font-bold tracking-tight">Passport details</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <label class="flex flex-col gap-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Passport Type</span>
+                  <select class="w-full bg-background-light border-slate-200 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary" data-review="passportType">
+                    <option>Regular</option>
+                    <option>Official</option>
+                    <option>Diplomatic</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Passport Number</span>
+                  <input class="w-full bg-background-light border-slate-200 rounded-lg py-3 px-4 text-sm font-mono tracking-wider focus:ring-primary focus:border-primary" placeholder="e.g. A12345678" type="text" data-review="docNumber"/>
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Passport Book Number</span>
+                  <input class="w-full bg-background-light border-slate-200 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary" placeholder="Enter 'Does Not Apply' if not applicable" type="text" data-review="passportBookNumber"/>
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Country/Authority that Issued Passport</span>
+                  <input class="w-full bg-background-light border-slate-200 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary" placeholder="Country that issued your passport" type="text" data-review="issuingCountry"/>
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">City/State/Country Where Issued</span>
+                  <input class="w-full bg-background-light border-slate-200 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary" placeholder="Place of issuance" type="text" data-review="passportIssuePlace"/>
+                </label>
+                <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-2">
+                    <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Date of Issue</span>
+                    <input class="w-full bg-background-light border-slate-200 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary" type="date" data-review="dateOfIssue"/>
+                  </label>
+                  <label class="flex flex-col gap-2">
+                    <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Expiry Date</span>
+                    <input class="w-full bg-background-light border-slate-200 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary" type="date" data-review="expiryDate"/>
+                  </label>
+                </div>
+                <div class="md:col-span-2 mt-2 p-4 rounded-lg bg-primary/5 border border-primary/20 flex gap-3">
+                  <span class="material-symbols-outlined text-primary shrink-0">info</span>
+                  <p class="text-[11px] leading-relaxed text-slate-600">Your passport must be valid for at least six months from your travel date.</p>
+                </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="action-bar">
+          <div class="action-bar-left">
+            <button type="button" class="btn-prev btn-premium btn-secondary flex items-center gap-2" data-prev="1">
+              <span class="material-symbols-outlined text-lg">arrow_back</span> Previous Step
+            </button>
+            <button type="button" class="btn-save-draft btn-premium btn-secondary">SAVE DRAFT</button>
+          </div>
+          <div class="action-bar-right">
+            <button type="button" class="btn-next btn-premium btn-primary flex items-center gap-2" data-next="3">NEXT STEP</button>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Family & Ties -->
+      <div class="assessment-step max-w-[1200px] mx-auto hidden" data-step="3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 order-2 lg:order-1">
+            <div class="intake-sidebar">
+              <div class="mb-6">
+                <h3 class="text-xs tracking-widest text-primary font-bold mb-1">Current intake</h3>
+                <p class="text-xl font-bold">Step 03: Family</p>
+              </div>
+              <nav class="flex flex-col gap-3">
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="1">
+                  <span class="material-symbols-outlined">badge</span>
+                  <p class="text-sm font-medium">Identity</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="2">
+                  <span class="material-symbols-outlined">fingerprint</span>
+                  <p class="text-sm font-medium">Biometrics</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white w-full text-left" data-nav-step="3">
+                  <span class="material-symbols-outlined">group</span>
+                  <p class="text-sm font-bold">Family</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="4">
+                  <span class="material-symbols-outlined">flight</span>
+                  <p class="text-sm font-medium">Travel</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="5">
+                  <span class="material-symbols-outlined">folder</span>
+                  <p class="text-sm font-medium">Documents</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="6">
+                  <span class="material-symbols-outlined">fact_check</span>
+                  <p class="text-sm font-medium">Review</p>
+                </button>
+              </nav>
+              <div class="mt-8 pt-6 border-t border-primary/10">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-slate-500">Completion</span>
+                  <span class="text-xs font-bold text-primary">50%</span>
+                </div>
+                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 50%;"></div>
+                </div>
+                <p class="mt-3 text-[10px] text-slate-400 leading-tight">Verification density: High. All data cross-referenced with global registries.</p>
+              </div>
+            </div>
+          </aside>
+          <section class="lg:col-span-9 order-1 lg:order-2">
+            <div class="flex flex-col gap-8">
+        <div class="card-premium progress-card mb-8">
+          <h3 class="text-lg font-bold text-charcoal tracking-wide">STEP 03: COMPREHENSIVE FAMILY & TIES</h3>
+          <div class="flex justify-between items-end mt-3">
+            <p class="text-primary font-bold text-sm">60.00% COMPLETED</p>
+          </div>
+          <div class="progress-bar-premium mt-3">
+            <div class="progress-fill" style="width: 60%;"></div>
+          </div>
+          <p class="text-slate-500 text-xs font-medium flex items-center gap-2 mt-4">
+            <span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+            Provide detailed information regarding your immediate family and socio-economic ties.
+          </p>
+        </div>
+
+              <div class="card-premium p-0 overflow-hidden">
+                <div class="bg-primary/5 px-6 py-4 border-b border-primary/10 flex items-center gap-2">
+                  <h2 class="text-lg font-bold">Spouse Details</h2>
+                </div>
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <label class="flex flex-col gap-1">
+                    <span class="text-xs font-bold text-slate-500">FULL LEGAL NAME</span>
+                    <input class="rounded border border-slate-200 focus:border-primary focus:ring-primary py-2" placeholder="As shown on passport" type="text" data-review="spouseName"/>
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="text-xs font-bold text-slate-500">DATE OF BIRTH</span>
+                    <input class="rounded border border-slate-200 focus:border-primary focus:ring-primary py-2" type="date" data-review="spouseDob"/>
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="text-xs font-bold text-slate-500">PLACE OF BIRTH</span>
+                    <input class="rounded border border-slate-200 focus:border-primary focus:ring-primary py-2" placeholder="City, Country" type="text" data-review="spousePlaceOfBirth"/>
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="text-xs font-bold text-slate-500">CITIZENSHIP</span>
+                    <input class="rounded border border-slate-200 focus:border-primary focus:ring-primary py-2" placeholder="Enter country" type="text" data-review="spouseCitizenship"/>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card-premium p-0 overflow-hidden">
+                <div class="bg-primary/5 px-6 py-4 border-b border-primary/10 flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-lg font-bold">Children Information</h2>
+                  </div>
+                  <button type="button" class="btn-add-child text-xs bg-primary text-slate-900 font-bold px-3 py-1 rounded flex items-center gap-1 hover:brightness-110">
+                    <span class="material-symbols-outlined text-sm">add</span> ADD CHILD
+                  </button>
+                </div>
+                <div class="p-6 overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-100">
+                        <th class="py-3 text-xs font-bold text-slate-400 uppercase">Name</th>
+                        <th class="py-3 text-xs font-bold text-slate-400 uppercase">Age</th>
+                        <th class="py-3 text-xs font-bold text-slate-400 uppercase">Relationship</th>
+                        <th class="py-3 text-xs font-bold text-slate-400 uppercase">Location</th>
+                        <th class="py-3 text-xs font-bold text-slate-400 uppercase text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50" id="childrenTableBody">
+                      <tr data-review-row="child">
+                        <td class="py-4 text-sm" data-review-cell="name">Emma J. Doe</td>
+                        <td class="py-4 text-sm" data-review-cell="age">8</td>
+                        <td class="py-4 text-sm" data-review-cell="relationship">Biological Daughter</td>
+                        <td class="py-4 text-sm" data-review-cell="location">London, UK</td>
+                        <td class="py-4 text-right">
+                          <button type="button" class="btn-remove-child text-slate-400 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">delete</span>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card-premium p-0 overflow-hidden">
+                <div class="bg-primary/5 px-6 py-4 border-b border-primary/10 flex items-center gap-2">
+                  <h2 class="text-lg font-bold">Parents' Information</h2>
+                </div>
+                <div class="p-6">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                      <h3 class="text-sm font-bold border-l-4 border-primary pl-2">Parent 1 (Father)</h3>
+                      <label class="flex flex-col gap-1">
+                        <span class="text-[10px] font-bold text-slate-500">FULL NAME</span>
+                        <input class="rounded border border-slate-200 py-1.5 text-sm focus:border-primary focus:ring-primary" type="text" data-review="parent1Name"/>
+                      </label>
+                      <label class="flex flex-col gap-1">
+                        <span class="text-[10px] font-bold text-slate-500">DATE OF BIRTH</span>
+                        <input class="rounded border border-slate-200 py-1.5 text-sm focus:border-primary focus:ring-primary" type="date" data-review="parent1Dob"/>
+                      </label>
+                      <label class="flex flex-col gap-1">
+                        <span class="text-[10px] font-bold text-slate-500">IN U.S./UK/CANADA/EU?</span>
+                        <select class="rounded border border-slate-200 py-1.5 text-sm focus:border-primary focus:ring-primary" data-review="parent1InTarget">
+                          <option value="">Select</option>
+                          <option>Yes</option>
+                          <option>No</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="space-y-4">
+                      <h3 class="text-sm font-bold border-l-4 border-primary pl-2">Parent 2 (Mother)</h3>
+                      <label class="flex flex-col gap-1">
+                        <span class="text-[10px] font-bold text-slate-500">FULL NAME</span>
+                        <input class="rounded border border-slate-200 py-1.5 text-sm focus:border-primary focus:ring-primary" type="text" data-review="parent2Name"/>
+                      </label>
+                      <label class="flex flex-col gap-1">
+                        <span class="text-[10px] font-bold text-slate-500">DATE OF BIRTH</span>
+                        <input class="rounded border border-slate-200 py-1.5 text-sm focus:border-primary focus:ring-primary" type="date" data-review="parent2Dob"/>
+                      </label>
+                      <label class="flex flex-col gap-1">
+                        <span class="text-[10px] font-bold text-slate-500">IN U.S./UK/CANADA/EU?</span>
+                        <select class="rounded border border-slate-200 py-1.5 text-sm focus:border-primary focus:ring-primary" data-review="parent2InTarget">
+                          <option value="">Select</option>
+                          <option>Yes</option>
+                          <option>No</option>
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-6 pt-6 border-t border-slate-100">
+                    <label class="flex flex-col gap-1">
+                      <span class="text-[10px] font-bold text-slate-500">IMMEDIATE RELATIVES IN U.S./UK/CANADA/EU?</span>
+                      <select class="rounded border border-slate-200 py-2 text-sm focus:border-primary focus:ring-primary w-full md:max-w-xs" data-review="immediateRelatives">
+                        <option value="">Select</option>
+                        <option>No</option>
+                        <option>Fiancé</option>
+                        <option>Spouse</option>
+                        <option>Child</option>
+                        <option>Sibling</option>
+                        <option>Other</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-premium p-0 overflow-hidden">
+                <div class="bg-primary/5 px-6 py-4 border-b border-primary/10 flex items-center gap-2">
+                  <h2 class="text-lg font-bold">Proof of Ties to Home Country</h2>
+                </div>
+                <div class="p-6 space-y-6">
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 flex flex-col gap-3">
+                      <div class="flex items-center gap-2">
+                        <p class="font-bold text-sm">Property</p>
+                      </div>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" data-review="tieResidential"/>
+                        <span class="text-xs">Residential Ownership</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" data-review="tieCommercial"/>
+                        <span class="text-xs">Commercial Property</span>
+                      </label>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 flex flex-col gap-3">
+                      <div class="flex items-center gap-2">
+                        <p class="font-bold text-sm">Business Interests</p>
+                      </div>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" data-review="tieBusinessLicense"/>
+                        <span class="text-xs">Business License Holder</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" data-review="tieEmployment"/>
+                        <span class="text-xs">Active Employment Contract</span>
+                      </label>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-100 flex flex-col gap-3">
+                      <div class="flex items-center gap-2">
+                        <p class="font-bold text-sm">Remaining Family</p>
+                      </div>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" data-review="tieDependentParents"/>
+                        <span class="text-xs">Dependent Parents</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" data-review="tieSpouseChildren"/>
+                        <span class="text-xs">Spouse/Children Staying</span>
+                      </label>
+                    </div>
+                  </div>
+                  <label class="flex flex-col gap-2">
+                    <span class="text-xs font-bold text-slate-500">ADDITIONAL STATEMENT OF TIES</span>
+                    <textarea class="rounded border border-slate-200 focus:border-primary focus:ring-primary text-sm" placeholder="Briefly describe other significant ties (e.g., social, religious, or political roles)." rows="4" data-review="tiesStatement"></textarea>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <div class="action-bar-left">
+                <button type="button" class="btn-prev btn-premium btn-secondary flex items-center gap-2" data-prev="2">
+                  <span class="material-symbols-outlined text-lg">arrow_back</span> Previous Step
+                </button>
+                <button type="button" class="btn-save-draft btn-premium btn-secondary">SAVE DRAFT</button>
+              </div>
+              <div class="action-bar-right">
+                <button type="button" class="btn-next btn-premium btn-primary flex items-center gap-2" data-next="4">NEXT STEP</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Step 4: Travel & Security History -->
+      <div class="assessment-step max-w-[1200px] mx-auto hidden" data-step="4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 order-2 lg:order-1">
+            <div class="intake-sidebar">
+              <div class="mb-6">
+                <h3 class="text-xs tracking-widest text-primary font-bold mb-1">Current intake</h3>
+                <p class="text-xl font-bold">Step 04: Travel</p>
+              </div>
+              <nav class="flex flex-col gap-3">
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="1">
+                  <span class="material-symbols-outlined">badge</span>
+                  <p class="text-sm font-medium">Identity</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="2">
+                  <span class="material-symbols-outlined">fingerprint</span>
+                  <p class="text-sm font-medium">Biometrics</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="3">
+                  <span class="material-symbols-outlined">group</span>
+                  <p class="text-sm font-medium">Family</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white w-full text-left" data-nav-step="4">
+                  <span class="material-symbols-outlined">flight</span>
+                  <p class="text-sm font-bold">Travel</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="5">
+                  <span class="material-symbols-outlined">folder</span>
+                  <p class="text-sm font-medium">Documents</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="6">
+                  <span class="material-symbols-outlined">fact_check</span>
+                  <p class="text-sm font-medium">Review</p>
+                </button>
+              </nav>
+              <div class="mt-8 pt-6 border-t border-primary/10">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-slate-500">Completion</span>
+                  <span class="text-xs font-bold text-primary">67%</span>
+                </div>
+                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 67%;"></div>
+                </div>
+                <p class="mt-3 text-[10px] text-slate-400 leading-tight">Verification density: High. All data cross-referenced with global registries.</p>
+              </div>
+            </div>
+          </aside>
+          <div class="lg:col-span-9 order-1 lg:order-2">
+        <div class="card-premium progress-card mb-8">
+          <h3 class="text-lg font-bold text-charcoal tracking-wide">STEP 04: TRAVEL & SECURITY HISTORY</h3>
+          <div class="flex justify-between items-end mt-3">
+            <p class="text-primary font-bold text-sm">80.00% COMPLETED</p>
+          </div>
+          <div class="progress-bar-premium mt-3">
+            <div class="progress-fill" style="width: 80%;"></div>
+          </div>
+          <p class="text-slate-500 text-xs font-medium flex items-center gap-2 mt-4">
+            <span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+            Institutional Grade verification: Please ensure all dates match passport stamps exactly.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Section 1: Application Details -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">1</span>
+              <h2 class="text-xl font-bold tracking-tight">Application details</h2>
+            </div>
+            <p class="text-slate-500 text-sm mb-6">Where you are traveling, the visa you are applying for, and where you will submit your application.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Destination country</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="destinationCountry">
+                  <option value="">Select country</option>
+                  <option>United States</option>
+                  <option>United Kingdom</option>
+                  <option>Canada</option>
+                  <option>Schengen (EU)</option>
+                  <option>Australia</option>
+                  <option>China</option>
+                  <option>India</option>
+                  <option>United Arab Emirates</option>
+                  <option>South Africa</option>
+                  <option>Kenya</option>
+                  <option>Ghana</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Visa type</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="visaType" id="visaTypeSelect">
+                  <option value="">Select visa type</option>
+                  <optgroup label="Tourism & Business">
+                    <option value="B2">Tourism (B2)</option>
+                    <option value="B1">Business Visit (B1)</option>
+                    <option value="B1-Conference">Conference (B1)</option>
+                  </optgroup>
+                  <optgroup label="Work & Study">
+                    <option value="F1">Student (F-1 / M-1)</option>
+                    <option value="H1B">Worker H-1B</option>
+                    <option value="L1">Worker L-1</option>
+                    <option value="O1">Worker O-1</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option value="B1-Sports">Sports / Athletes (B1 or P)</option>
+                    <option value="Medical">Medical Treatment</option>
+                    <option value="Family">Family Visit</option>
+                    <option value="Transit">Transit</option>
+                    <option value="Other">Other</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Embassy / Consulate location</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="embassyLocation">
+                  <option value="">Select location</option>
+                  <option>Abuja</option>
+                  <option>Lagos</option>
+                  <option>Port Harcourt</option>
+                  <option>Kano</option>
+                  <option>Kaduna</option>
+                  <option>Ibadan</option>
+                  <option>Enugu</option>
+                  <option>Calabar</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">State / Region of residence</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="residenceState">
+                  <option value="">Select</option>
+                  <option>Abuja (FCT)</option>
+                  <option>Lagos</option>
+                  <option>Kano</option>
+                  <option>Kaduna</option>
+                  <option>Rivers</option>
+                  <option>Oyo</option>
+                  <option>Ogun</option>
+                  <option>Anambra</option>
+                  <option>Enugu</option>
+                  <option>Cross River</option>
+                  <option>Delta</option>
+                  <option>Edo</option>
+                  <option>Imo</option>
+                  <option>Katsina</option>
+                  <option>Ondo</option>
+                  <option>Osun</option>
+                  <option>Plateau</option>
+                  <option>Sokoto</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Section 2: Trip Details -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">2</span>
+              <h2 class="text-xl font-bold tracking-tight">Trip details</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Purpose of Trip</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Business, Tourism" type="text" data-review="tripPurpose"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Specific Travel Plans?</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="specificPlans">
+                  <option value="">Select</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Intended Date of Arrival</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="date" data-review="arrivalDate"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Length of Stay (Days)</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Number of days" type="number" data-review="lengthOfStay"/>
+              </label>
+              <label class="flex flex-col gap-2 md:col-span-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Address Where You Will Stay</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Hotel name or relative's full address" type="text" data-review="stayAddress"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Person/Entity Paying for Trip</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="tripPayer">
+                  <option value="">Select</option>
+                  <option>Self</option>
+                  <option>Other Person</option>
+                  <option>Company</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Section 3: Point of Contact -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">3</span>
+              <h2 class="text-xl font-bold tracking-tight">Point of contact</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Contact Person Name</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="text" data-review="contactName"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Organization Name</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Hotel, Employer" type="text" data-review="contactOrg"/>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Relationship to You</span>
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="contactRelationship">
+                  <option value="">Select</option>
+                  <option>Relative</option>
+                  <option>Employer</option>
+                  <option>Business Associate</option>
+                  <option>None</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Contact Phone</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="tel" data-review="contactPhone"/>
+              </label>
+              <label class="flex flex-col gap-2 md:col-span-2">
+                <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Contact Address</span>
+                <input class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Full address" type="text" data-review="contactAddress"/>
+              </label>
+            </div>
+          </section>
+
+          <!-- Section 4: Persons Traveling with You -->
+          <section class="card-premium">
+            <div class="flex items-center justify-between mb-6 border-b border-primary/10 pb-4">
+              <div class="flex items-center gap-3">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">4</span>
+                <h2 class="text-xl font-bold tracking-tight">Persons traveling with you</h2>
+              </div>
+              <button type="button" class="btn-add-companion flex items-center gap-2 bg-primary text-background-dark px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Add person
+              </button>
+            </div>
+            <div class="space-y-4" id="companions-container">
+              <div class="companion-row p-4 rounded-xl border border-primary/10 bg-background-light/30 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                <label class="flex flex-col gap-2 md:col-span-4">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Full name</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="As on passport" type="text" data-review-companion="name"/>
+                </label>
+                <label class="flex flex-col gap-2 md:col-span-3">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Relationship</span>
+                  <select class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review-companion="relationship">
+                    <option value="">Select</option>
+                    <option>Spouse</option>
+                    <option>Child</option>
+                    <option>Parent</option>
+                    <option>Sibling</option>
+                    <option>Friend</option>
+                    <option>Colleague</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-2 md:col-span-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Age</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="—" type="number" min="0" max="120" data-review-companion="age"/>
+                </label>
+                <label class="flex flex-col gap-2 md:col-span-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Passport no.</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Optional" type="text" data-review-companion="passport"/>
+                </label>
+                <div class="md:col-span-1 flex justify-end">
+                  <button type="button" class="btn-remove-companion flex size-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 hover:text-red-500 transition-colors shrink-0">
+                    <span class="material-symbols-outlined text-xl">delete</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 5: International Travel -->
+          <section class="card-premium">
+            <div class="flex items-center justify-between mb-6 border-b border-primary/10 pb-4">
+              <div class="flex items-center gap-3">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">5</span>
+                <h2 class="text-xl font-bold tracking-tight">International travel (last 10 years)</h2>
+              </div>
+              <button type="button" class="btn-add-travel flex items-center gap-2 bg-primary text-background-dark px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Add entry
+              </button>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-primary/10">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-primary/5">
+                  <tr class="border-b border-primary/20">
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-slate-600 tracking-wider">Country visited</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-slate-600 tracking-wider">Date of entry</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-slate-600 tracking-wider">Purpose</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-slate-600 tracking-wider">Duration (days)</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-slate-600 tracking-wider w-10"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-primary/10" id="travelTableBody">
+                  <tr class="hover:bg-primary/5 transition-colors" data-review-row="travel">
+                    <td class="px-6 py-4"><input class="w-full rounded border border-slate-200 bg-background-light py-2 px-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Country" type="text" data-review-cell="country"/></td>
+                    <td class="px-6 py-4"><input class="w-full rounded border border-slate-200 bg-background-light py-2 px-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="date" data-review-cell="date"/></td>
+                    <td class="px-6 py-4"><input class="w-full rounded border border-slate-200 bg-background-light py-2 px-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Purpose" type="text" data-review-cell="purpose"/></td>
+                    <td class="px-6 py-4"><input class="w-full rounded border border-slate-200 bg-background-light py-2 px-3 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Days" type="number" min="1" data-review-cell="duration"/></td>
+                    <td class="px-6 py-4 text-right">
+                      <button type="button" class="btn-remove-travel text-slate-400 hover:text-red-500 transition-colors"><span class="material-symbols-outlined">delete</span></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-4 p-4 rounded-lg bg-primary/5 border border-primary/20 flex gap-3">
+              <span class="material-symbols-outlined text-primary shrink-0">info</span>
+              <p class="text-xs text-slate-500">Provide all entries. If more than 10 entries exist, list the most recent 10 and attach a supplementary PDF.</p>
+            </div>
+          </section>
+
+          <!-- Section 6: Visa History -->
+          <section class="card-premium">
+            <div class="flex items-center justify-between mb-6 border-b border-primary/10 pb-4">
+              <div class="flex items-center gap-3">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">6</span>
+                <h2 class="text-xl font-bold tracking-tight">Visa history</h2>
+              </div>
+              <button type="button" class="btn-add-visa flex items-center gap-2 bg-primary text-background-dark px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
+                <span class="material-symbols-outlined text-sm">add</span> Add visa
+              </button>
+            </div>
+            <div class="space-y-4" id="visa-history-container">
+              <div class="visa-row p-4 rounded-xl border border-primary/10 bg-background-light/30 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                <label class="flex flex-col gap-2 md:col-span-3">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Country</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. United Kingdom" type="text" data-review-visa="country"/>
+                </label>
+                <label class="flex flex-col gap-2 md:col-span-3">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Visa number</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Visa reference" type="text" data-review-visa="number"/>
+                </label>
+                <label class="flex flex-col gap-2 md:col-span-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Date issued</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="date" data-review-visa="dateIssued"/>
+                </label>
+                <label class="flex flex-col gap-2 md:col-span-2">
+                  <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Expiry</span>
+                  <input class="w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="date" data-review-visa="expiry"/>
+                </label>
+                <div class="md:col-span-1 flex justify-end">
+                  <button type="button" class="btn-remove-visa flex size-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 hover:text-red-500 transition-colors shrink-0">
+                    <span class="material-symbols-outlined text-xl">delete</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-slate-100 space-y-6">
+              <label class="block">
+                <span class="text-sm font-bold text-slate-900 uppercase tracking-tight">Have you ever been refused a visa for any country?</span>
+                <div class="flex gap-6 mt-3">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input class="w-4 h-4 text-primary focus:ring-primary border-primary/30" name="refusal" type="radio" value="yes"/>
+                    <span class="text-sm font-medium">Yes, I have.</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input class="w-4 h-4 text-primary focus:ring-primary border-primary/30" name="refusal" type="radio" value="no" checked/>
+                    <span class="text-sm font-medium">No, never.</span>
+                  </label>
+                </div>
+              </label>
+              <label class="block">
+                <span class="text-sm font-bold text-slate-900 uppercase tracking-tight mb-2 block">Detailed explanation of refusal (if applicable)</span>
+                <textarea class="w-full rounded-lg bg-background-light border border-primary/20 focus:border-primary focus:ring-primary text-sm p-4 placeholder-slate-400" placeholder="Provide country, date, refusal reference number, and specific reason given by the embassy..." rows="4" data-review="refusalExplanation"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <!-- Section 7: Security & Background -->
+          <section class="card-premium">
+            <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">7</span>
+              <h2 class="text-xl font-bold tracking-tight">Security & background assessment</h2>
+            </div>
+          <div class="space-y-4">
+            <div class="rounded-xl border border-primary/10 p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+              <div class="lg:col-span-3">
+                <p class="text-sm font-bold text-slate-900 mb-2 leading-relaxed">1. Do you have a communicable disease or mental disorder?</p>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="0" data-val="yes">YES</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="0" data-val="no">NO</button>
+              </div>
+            </div>
+            <div class="rounded-xl border border-primary/10 p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+              <div class="lg:col-span-3">
+                <p class="text-sm font-bold text-slate-900 mb-2 leading-relaxed">2. Have you ever been arrested, charged, or convicted of any criminal offense in any country?</p>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="1" data-val="yes">YES</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="1" data-val="no">NO</button>
+              </div>
+            </div>
+            <div class="rounded-xl border border-primary/10 p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+              <div class="lg:col-span-3">
+                <p class="text-sm font-bold text-slate-900 mb-2 leading-relaxed">3. Have you ever been involved in, or been suspected of involvement in, activities related to terrorism, espionage, or subversion?</p>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="2" data-val="yes">YES</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="2" data-val="no">NO</button>
+              </div>
+            </div>
+            <div class="rounded-xl border border-primary/10 p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+              <div class="lg:col-span-3">
+                <p class="text-sm font-bold text-slate-900 mb-2 leading-relaxed">4. Have you ever been deported or required to leave any country?</p>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="3" data-val="yes">YES</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="3" data-val="no">NO</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <div class="action-bar">
+          <div class="action-bar-left">
+            <button type="button" class="btn-prev btn-premium btn-secondary flex items-center gap-2" data-prev="3">
+              <span class="material-symbols-outlined text-lg">arrow_back</span> Previous Step
+            </button>
+            <button type="button" class="btn-save-draft btn-premium btn-secondary">SAVE DRAFT</button>
+          </div>
+          <div class="action-bar-right">
+            <button type="button" class="btn-next btn-premium btn-primary flex items-center gap-2" data-next="5">NEXT STEP</button>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Document Submission -->
+      <div class="assessment-step max-w-[1200px] mx-auto hidden" data-step="5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 order-2 lg:order-1">
+            <div class="intake-sidebar">
+              <div class="mb-6">
+                <h3 class="text-xs tracking-widest text-primary font-bold mb-1">Current intake</h3>
+                <p class="text-xl font-bold">Step 05: Documents</p>
+              </div>
+              <nav class="flex flex-col gap-3">
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="1">
+                  <span class="material-symbols-outlined">badge</span>
+                  <p class="text-sm font-medium">Identity</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="2">
+                  <span class="material-symbols-outlined">fingerprint</span>
+                  <p class="text-sm font-medium">Biometrics</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="3">
+                  <span class="material-symbols-outlined">group</span>
+                  <p class="text-sm font-medium">Family</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="4">
+                  <span class="material-symbols-outlined">flight</span>
+                  <p class="text-sm font-medium">Travel</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white w-full text-left" data-nav-step="5">
+                  <span class="material-symbols-outlined">folder</span>
+                  <p class="text-sm font-bold">Documents</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="6">
+                  <span class="material-symbols-outlined">fact_check</span>
+                  <p class="text-sm font-medium">Review</p>
+                </button>
+              </nav>
+              <div class="mt-8 pt-6 border-t border-primary/10">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-slate-500">Completion</span>
+                  <span class="text-xs font-bold text-primary">83%</span>
+                </div>
+                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 83%;"></div>
+                </div>
+                <p class="mt-3 text-[10px] text-slate-400 leading-tight">Upload all required documents before final review.</p>
+              </div>
+            </div>
+          </aside>
+          <div class="lg:col-span-9 order-1 lg:order-2 space-y-6">
+            <!-- Header & Summary -->
+            <div class="card-premium progress-card mb-8">
+              <h3 class="text-lg font-bold text-charcoal tracking-wide">STEP 05: DOCUMENT VERIFICATION & SUBMISSION</h3>
+              <div class="flex justify-between items-end mt-3">
+                <p class="text-primary font-bold text-sm">83.00% COMPLETED</p>
+              </div>
+              <div class="progress-bar-premium mt-3">
+                <div class="progress-fill" style="width: 83%;"></div>
+              </div>
+              <p class="text-slate-500 text-sm mt-4">Upload all required documents to complete your application. Documents are validated against global immigration standards.</p>
+              <div class="mt-4 flex flex-wrap items-center gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-lg">verified_user</span>
+                  <span class="text-xs font-medium text-slate-600">256-bit encrypted upload</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-lg">cloud_done</span>
+                  <span class="text-xs font-medium text-slate-600">Secure cloud storage</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Document Checklist Summary -->
+            <div class="doc-summary-card flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/5 to-transparent">
+              <div class="flex items-center gap-3">
+                <span class="flex size-10 items-center justify-center rounded-full bg-primary/20 text-primary font-bold text-sm">✓</span>
+                <div>
+                  <p class="font-bold text-slate-800">Document Checklist</p>
+                  <p class="text-slate-500 text-xs">Upload required docs: passport, proof of funds, employment/business docs. Add visa-specific and relationship docs as applicable.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3" id="doc-summary-status">
+                <span class="text-xs font-bold text-slate-500">0 uploaded</span>
+                <div class="h-2 w-32 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full bg-primary rounded-full transition-all duration-300" id="doc-summary-progress" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 1: International passport -->
+            <section class="card-premium card-featured">
+              <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">1</span>
+                <h2 class="text-xl font-bold tracking-tight">International passport</h2>
+                <span class="doc-status-badge ml-auto px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800" id="doc-status-passport">MISSING</span>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7">
+                  <div class="border-2 border-dashed border-primary/30 rounded-xl p-8 flex flex-col items-center justify-center bg-background-light/50 transition-all hover:border-primary/50 doc-drop-zone" id="docDropZonePassport">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-3">badge</span>
+                    <p class="text-slate-600 font-medium">Upload passport biodata page</p>
+                    <p class="text-slate-400 text-xs mt-1">Scan or photo of the ID page. PNG, JPG or PDF up to 10MB</p>
+                    <input type="file" id="docInputPassport" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden">
+                    <button type="button" class="btn-doc-add mt-4 px-4 py-2 bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg font-bold text-xs uppercase tracking-widest transition-all" data-doc="passport">Browse Files</button>
+                  </div>
+                  <div class="doc-files-list mt-4 space-y-2" id="doc-files-passport"></div>
+                </div>
+                <div class="lg:col-span-5">
+                  <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/50">
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="material-symbols-outlined text-primary text-lg">info</span>
+                      <span class="font-bold text-slate-800 text-sm">Document guidelines</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                      <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> Biodata page (photo + personal details)</li>
+                      <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> All text clearly readable</li>
+                      <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> No glare or shadows</li>
+                      <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> Full page visible, not cropped</li>
+                      <li class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span> Valid and not expired</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 2: Document Checklist (visa-type specific) -->
+            <section class="card-premium card-featured">
+              <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">2</span>
+                <h2 class="text-xl font-bold tracking-tight">Required & Supporting Documents</h2>
+              </div>
+              <p class="text-slate-500 text-sm mb-4">Check each document you have and upload the file(s). Required documents vary by visa type. PDF or image format preferred.</p>
+              <div class="flex flex-wrap items-center gap-4 mb-6 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-slate-600 text-sm font-medium">Your visa type:</span>
+                <strong id="doc-visa-type-display" class="text-primary">— Select in Step 4</strong>
+                <span class="text-slate-400 text-xs">(Documents below update based on your selection)</span>
+              </div>
+
+              <div id="doc-checklist-container" class="space-y-4">
+                <!-- Core documents (always shown) -->
+                <div class="doc-checklist-group">
+                  <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Core Documents</h3>
+                  <div class="space-y-3">
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="proofOfFunds">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="proofOfFunds">
+                        <div>
+                          <p class="font-bold text-slate-800">Proof of Funds: Bank Statements</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Personal bank statements for the last 3–6 months. PDF preferred.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-proofOfFunds">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="proofOfFunds" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputProofOfFunds" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-proofOfFunds"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="employmentLetter">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="employmentLetter">
+                        <div>
+                          <p class="font-bold text-slate-800">Employment Letter</p>
+                          <p class="text-slate-500 text-xs mt-0.5">On company letterhead: position, salary, start date, approved leave period. <em>Self-employed? Use Business docs below instead.</em></p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-employmentLetter">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="employmentLetter" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputEmploymentLetter" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-employmentLetter"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Visa-specific documents (rendered by script) -->
+                <div class="doc-checklist-group" id="doc-visa-specific-group">
+                  <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Documents for Your Visa Type</h3>
+                  <div id="doc-visa-specific-list" class="space-y-3"></div>
+                </div>
+                <!-- Relationship & Family -->
+                <div class="doc-checklist-group">
+                  <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Relationship & Family Documents</h3>
+                  <p class="text-slate-500 text-xs mb-3">For minors or traveling with nephew: consent letter, birth certificate, sibling proof, parental consent.</p>
+                  <div class="space-y-3">
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="consentLetter">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="consentLetter">
+                        <div>
+                          <p class="font-bold text-slate-800">Consent Letter</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Notarized letter from parents/guardian for minors traveling.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-consentLetter">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="consentLetter" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputConsentLetter" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-consentLetter"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="legalGuardianship">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="legalGuardianship">
+                        <div>
+                          <p class="font-bold text-slate-800">Legal Guardianship</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Court-ordered custody or guardianship documents.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-legalGuardianship">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="legalGuardianship" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputLegalGuardianship" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-legalGuardianship"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="familyGroupPhotos">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="familyGroupPhotos">
+                        <div>
+                          <p class="font-bold text-slate-800">Family Group Photos</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Photos showing family relationships.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-familyGroupPhotos">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="familyGroupPhotos" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputFamilyGroupPhotos" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-familyGroupPhotos"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="birthCertificate">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="birthCertificate">
+                        <div>
+                          <p class="font-bold text-slate-800">Birth Certificate(s)</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Original government-issued for children. For nephew: his birth certificate naming parents.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-birthCertificate">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="birthCertificate" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputBirthCertificate" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-birthCertificate"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="siblingProof">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="siblingProof">
+                        <div>
+                          <p class="font-bold text-slate-800">Sibling Proof (for nephew)</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Your birth certificate and sibling's to prove biological link to nephew.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-siblingProof">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="siblingProof" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputSiblingProof" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-siblingProof"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="marriageCertificate">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="marriageCertificate">
+                        <div>
+                          <p class="font-bold text-slate-800">Marriage Certificate</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Original government-issued for spouse.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-marriageCertificate">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="marriageCertificate" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputMarriageCertificate" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-marriageCertificate"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="parentalConsent">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="parentalConsent">
+                        <div>
+                          <p class="font-bold text-slate-800">Parental Consent (for nephew/minor)</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Notarized letter from both biological parents authorizing travel.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-parentalConsent">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="parentalConsent" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputParentalConsent" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-parentalConsent"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Business & Property -->
+                <div class="doc-checklist-group">
+                  <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Business & Property</h3>
+                  <div class="space-y-3">
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="businessCAC">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="businessCAC">
+                        <div>
+                          <p class="font-bold text-slate-800">Business: CAC & Tax Returns</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Certificate of Incorporation, business tax returns, corporate bank statements. <em>Use instead of Employment Letter if self-employed.</em></p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-businessCAC">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="businessCAC" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputBusinessCAC" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-businessCAC"></div></div>
+                    </div>
+                    <div class="doc-checklist-row flex flex-wrap items-start gap-4 p-4 rounded-xl border border-primary/10 bg-background-light/30" data-doc-id="propertyAssets">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-[200px]">
+                        <input type="checkbox" class="doc-check mt-1 rounded border-slate-300 text-primary focus:ring-primary" data-doc="propertyAssets">
+                        <div>
+                          <p class="font-bold text-slate-800">Property / Assets</p>
+                          <p class="text-slate-500 text-xs mt-0.5">Land titles, house deeds, or car registration documents.</p>
+                        </div>
+                      </label>
+                      <label class="doc-status-badge px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 shrink-0" id="doc-status-propertyAssets">MISSING</label>
+                      <button type="button" class="btn-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" data-doc="propertyAssets" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" id="docInputPropertyAssets" accept=".pdf,image/*" multiple class="hidden">
+                      <div class="w-full basis-full mt-2"><div class="doc-files-list flex flex-wrap gap-2" id="doc-files-propertyAssets"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Additional Documents (dropdown) -->
+                <div class="space-y-4 pt-4 border-t border-primary/10">
+                  <p class="text-slate-600 text-sm font-medium">Other Documents</p>
+                  <p class="text-slate-500 text-xs">Add any other document types as needed.</p>
+                  <div class="space-y-4" id="additional-docs-container">
+                    <div class="additional-doc-row flex flex-wrap items-start gap-4 p-4 rounded-lg border border-primary/10 bg-background-light/30">
+                      <label class="flex flex-col gap-2 w-full md:w-56 shrink-0">
+                        <span class="text-slate-700 text-[10px] font-black uppercase tracking-widest">Document Type</span>
+                        <select class="additional-doc-title w-full rounded-lg border border-slate-200 bg-background-light h-11 px-4 text-sm focus:border-primary">
+                          <option value="">Select document type</option>
+                          <option>Invitation Letter</option>
+                          <option>Hotel / Accommodation</option>
+                          <option>Travel Itinerary</option>
+                          <option>Conference Registration</option>
+                          <option>Conference Agenda</option>
+                          <option>Employer Support Letter</option>
+                          <option>Form I-20 (Student)</option>
+                          <option>SEVIS Fee Receipt</option>
+                          <option>Academic Transcripts</option>
+                          <option>I-797 Approval Notice</option>
+                          <option>Employer Letter (destination)</option>
+                          <option>Medical Reports</option>
+                          <option>Hospital Letter (U.S.)</option>
+                          <option>Sports Invitation / Team Letter</option>
+                          <option>I-129 Petition (P-1)</option>
+                          <option>Tax Returns</option>
+                          <option>Other</option>
+                        </select>
+                      </label>
+                      <button type="button" class="btn-additional-doc-add flex size-11 items-center justify-center rounded-lg bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors shrink-0" title="Add file"><span class="material-symbols-outlined">upload_file</span></button>
+                      <input type="file" class="additional-doc-input hidden" accept=".pdf,image/*" multiple>
+                      <div class="doc-files-list flex flex-wrap gap-2 flex-1 min-w-[200px]" data-files></div>
+                      <button type="button" class="btn-remove-additional-doc flex size-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 hover:text-red-500 transition-colors shrink-0" title="Remove"><span class="material-symbols-outlined text-xl">delete</span></button>
+                    </div>
+                  </div>
+                  <button type="button" id="btnAddAdditionalDoc" class="flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-lg font-bold text-xs uppercase tracking-widest transition-all">
+                    <span class="material-symbols-outlined text-sm">add</span> Add Document Type
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <div class="action-bar">
+              <div class="action-bar-left">
+                <button type="button" class="btn-prev btn-premium btn-secondary flex items-center gap-2" data-prev="4">
+                  <span class="material-symbols-outlined text-lg">arrow_back</span> Previous Step
+                </button>
+                <button type="button" class="btn-save-draft btn-premium btn-secondary">SAVE DRAFT</button>
+              </div>
+              <div class="action-bar-right">
+                <button type="button" class="btn-next btn-premium btn-primary flex items-center gap-2" data-next="6">NEXT STEP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Risk Assessment Review -->
+      <div class="assessment-step max-w-[1200px] mx-auto hidden" data-step="6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 order-2 lg:order-1">
+            <div class="intake-sidebar">
+              <div class="mb-6">
+                <h3 class="text-xs tracking-widest text-primary font-bold mb-1">Current intake</h3>
+                <p class="text-xl font-bold">Step 06: Review</p>
+              </div>
+              <nav class="flex flex-col gap-3">
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="1">
+                  <span class="material-symbols-outlined">badge</span>
+                  <p class="text-sm font-medium">Identity</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="2">
+                  <span class="material-symbols-outlined">fingerprint</span>
+                  <p class="text-sm font-medium">Biometrics</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="3">
+                  <span class="material-symbols-outlined">group</span>
+                  <p class="text-sm font-medium">Family</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="4">
+                  <span class="material-symbols-outlined">flight</span>
+                  <p class="text-sm font-medium">Travel</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 w-full text-left" data-nav-step="5">
+                  <span class="material-symbols-outlined">folder</span>
+                  <p class="text-sm font-medium">Documents</p>
+                </button>
+                <button type="button" class="sidebar-nav-item flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white w-full text-left" data-nav-step="6">
+                  <span class="material-symbols-outlined">fact_check</span>
+                  <p class="text-sm font-bold">Review</p>
+                </button>
+              </nav>
+              <div class="mt-8 pt-6 border-t border-primary/10">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-slate-500">Completion</span>
+                  <span class="text-xs font-bold text-primary">100%</span>
+                </div>
+                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+                </div>
+                <p class="mt-3 text-[10px] text-slate-400 leading-tight">Review your information before submitting.</p>
+              </div>
+            </div>
+          </aside>
+          <div class="lg:col-span-9 order-1 lg:order-2 space-y-6">
+            <div class="card-premium progress-card mb-8">
+              <h3 class="text-lg font-bold text-charcoal tracking-wide">STEP 06: FINAL RISK ASSESSMENT REVIEW</h3>
+              <div class="flex justify-between items-end mt-3">
+                <p class="text-primary font-bold text-sm">100.00% COMPLETED</p>
+              </div>
+              <div class="progress-bar-premium mt-3">
+                <div class="progress-fill" style="width: 100%;"></div>
+              </div>
+              <p class="text-slate-500 text-xs mt-4">Application ID: <span id="review-app-id">IRA-<span id="review-app-suffix">992834</span>-X</span> | Last modified: <span id="review-modified">—</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Identity & Profile (Step 1) -->
+              <section class="card-premium">
+                <div class="flex items-center gap-3 mb-4 border-b border-primary/10 pb-4">
+                  <h2 class="text-lg font-bold tracking-tight">Identity & Profile</h2>
+                </div>
+                <dl class="text-sm space-y-2">
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Full Name</dt><dd id="review-fullName" class="text-slate-800 font-medium">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Native Alphabet</dt><dd id="review-fullNameAlt" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Telecode Name</dt><dd id="review-telecodeName" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Other Names</dt><dd id="review-alias" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Sex</dt><dd id="review-sex" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Date of Birth</dt><dd id="review-dob" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Place of Birth</dt><dd id="review-placeOfBirth" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Country of Birth</dt><dd id="review-countryOfBirth" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Nationality</dt><dd id="review-nationality" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Secondary Citizenship</dt><dd id="review-secondaryCitizenship" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">National ID</dt><dd id="review-nationalId" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Marital Status</dt><dd id="review-maritalStatus" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Home Address</dt><dd id="review-homeAddress" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Phone</dt><dd id="review-phone" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Email</dt><dd id="review-email" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Digital Footprint</dt><dd id="review-digitalFootprint" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Work</dt><dd id="review-work" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Education</dt><dd id="review-education" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Training</dt><dd id="review-training" class="text-slate-800">—</dd></div>
+                </dl>
+              </section>
+
+              <!-- Passport & Biometrics (Step 2) -->
+              <section class="card-premium">
+                <div class="flex items-center gap-3 mb-4 border-b border-primary/10 pb-4">
+                  <h2 class="text-lg font-bold tracking-tight">Passport & Biometrics</h2>
+                </div>
+                <dl class="text-sm space-y-2">
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Passport Type</dt><dd id="review-passportType" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Passport Number</dt><dd id="review-docNumber" class="text-slate-800 font-mono">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Book Number</dt><dd id="review-passportBookNumber" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Issuing Country</dt><dd id="review-issuingCountry" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Place of Issuance</dt><dd id="review-passportIssuePlace" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Date of Issue</dt><dd id="review-dateOfIssue" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Expiry Date</dt><dd id="review-expiryDate" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Passport photograph</dt><dd id="review-passportPhoto" class="text-slate-800">—</dd></div>
+                </dl>
+              </section>
+
+              <!-- Family & Ties (Step 3) -->
+              <section class="card-premium">
+                <div class="flex items-center gap-3 mb-4 border-b border-primary/10 pb-4">
+                  <h2 class="text-lg font-bold tracking-tight">Family & Ties</h2>
+                </div>
+                <dl class="text-sm space-y-2">
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Spouse Name</dt><dd id="review-spouseName" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Spouse DOB</dt><dd id="review-spouseDob" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Spouse Citizenship</dt><dd id="review-spouseCitizenship" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Children</dt><dd id="review-children" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Parent 1 (Father)</dt><dd id="review-parent1" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Parent 2 (Mother)</dt><dd id="review-parent2" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Immediate Relatives in Target Country</dt><dd id="review-immediateRelatives" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Proof of Ties</dt><dd id="review-proofOfTies" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Statement of Ties</dt><dd id="review-tiesStatement" class="text-slate-800">—</dd></div>
+                </dl>
+              </section>
+
+              <!-- Travel & Security (Step 4) -->
+              <section class="card-premium">
+                <div class="flex items-center gap-3 mb-4 border-b border-primary/10 pb-4">
+                  <h2 class="text-lg font-bold tracking-tight">Travel & Security</h2>
+                </div>
+                <dl class="text-sm space-y-2">
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Destination Country</dt><dd id="review-destinationCountry" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Visa Type</dt><dd id="review-visaType" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Embassy / Consulate Location</dt><dd id="review-embassyLocation" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">State / Region of Residence</dt><dd id="review-residenceState" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Purpose of Trip</dt><dd id="review-tripPurpose" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Stay Address</dt><dd id="review-stayAddress" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Trip Payer</dt><dd id="review-tripPayer" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Point of Contact</dt><dd id="review-contact" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Travel Companions</dt><dd id="review-travelCompanions" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Travel Entries</dt><dd id="review-travelEntries" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Visa history</dt><dd id="review-visaIssued" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Visa Refusal</dt><dd id="review-visaRefusal" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Refusal Details</dt><dd id="review-refusalExplanation" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Health (Disease/Mental)</dt><dd id="review-security0" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Criminal Record</dt><dd id="review-security1" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Terrorism / Espionage</dt><dd id="review-security2" class="text-slate-800">—</dd></div>
+                  <div><dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Deportation</dt><dd id="review-security3" class="text-slate-800">—</dd></div>
+                </dl>
+              </section>
+
+              <!-- Documents Status (Step 5) -->
+              <section class="card-premium" id="review-documents-section">
+                <div class="flex items-center gap-3 mb-4 border-b border-primary/10 pb-4">
+                  <h2 class="text-lg font-bold tracking-tight">Document Submission</h2>
+                  <span class="ml-auto px-3 py-1 rounded-full text-xs font-bold uppercase" id="review-docs-overall-status">—</span>
+                </div>
+                <dl class="text-sm space-y-2">
+                  <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                    <dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">International passport</dt>
+                    <dd id="review-doc-passport" class="text-slate-800 font-medium">—</dd>
+                  </div>
+                  <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                    <dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Proof of Funds</dt>
+                    <dd id="review-doc-bank" class="text-slate-800">—</dd>
+                  </div>
+                  <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                    <dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Employment Letter</dt>
+                    <dd id="review-doc-employment" class="text-slate-800">—</dd>
+                  </div>
+                  <div class="flex items-center justify-between py-2">
+                    <dt class="text-slate-500 text-xs font-bold uppercase tracking-wider">Additional Documents</dt>
+                    <dd id="review-doc-additional" class="text-slate-800">—</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="card-premium card-featured mb-8">
+              <h2 class="text-xl font-bold text-slate-900 mb-2">Ready for Final Submission?</h2>
+              <p class="text-slate-600 text-sm mb-6">By submitting, you confirm that all provided information is correct. Processing may take up to 30 seconds.</p>
+            </div>
+            <div class="action-bar">
+              <div class="action-bar-left">
+                <button type="button" class="btn-prev btn-premium btn-secondary flex items-center gap-2" data-prev="5">
+                  <span class="material-symbols-outlined text-lg">arrow_back</span> Previous Step
+                </button>
+                <button type="button" class="btn-save-draft btn-premium btn-secondary">SAVE DRAFT</button>
+              </div>
+              <div class="action-bar-right">
+                <button type="button" class="btn-final-submit btn-premium btn-primary px-10 py-4 text-sm">SUBMIT APPLICATION</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Screen -->
+      <div class="assessment-step max-w-[520px] mx-auto hidden" data-step="7">
+        <div class="card-premium card-featured p-8 md:p-10">
+          <div class="text-center flex flex-col items-center">
+            <div class="mb-6 flex items-center justify-center size-16 rounded-full bg-primary/10 border border-primary/20">
+              <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'wght' 600;">check_circle</span>
+            </div>
+            <h1 class="text-charcoal text-lg md:text-xl font-bold tracking-tight mb-1">
+              Consular Data Transmission Complete
+            </h1>
+            <p class="text-slate-500 text-xs font-medium uppercase tracking-wider mb-6">Protocol Secured</p>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              Your application is being processed.
+              A report will be sent to your email shortly.
+            </p>
+            <div class="w-full pt-4 border-t border-slate-100">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">Status</span>
+                <span class="text-primary text-xs font-bold">100% Secure</span>
+              </div>
+              <div class="progress-bar-premium h-1.5 overflow-hidden">
+                <div class="progress-fill h-full" style="width: 100%;"></div>
+              </div>
+              <p class="flex items-center justify-center gap-1.5 mt-3 text-slate-400 text-[10px] font-medium">
+                <span class="material-symbols-outlined text-xs">lock</span>
+                <span>Encrypted</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+      <div class="footer-inner max-w-[1200px] mx-auto">
+        <nav class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Security Standards</a>
+          <a href="#">Support Portal</a>
+        </nav>
+        <p class="footer-copyright">© 2025 Consular Systems International. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/assessment-cust/script.js"></script>
+</body>
+</html>

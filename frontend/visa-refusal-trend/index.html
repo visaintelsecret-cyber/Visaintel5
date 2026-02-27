@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visa Refusal Global Trend — Visaintel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard-staff/styles.css">
+  <link rel="stylesheet" href="/access-control/styles.css">
+  <link rel="stylesheet" href="/visa-refusal-trend/styles.css">
+  <link rel="stylesheet" href="/shared/float-chat.css">
+</head>
+<body>
+  <div class="dashboard visa-refusal-trend access-control">
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="brand">
+          <h1 class="brand-name">Visaintel</h1>
+          <p class="brand-tagline">Staff Command Center</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="/dashboard-staff/#global" class="nav-tab">Global View</a>
+        <a href="/visa-refusal-trend/" class="nav-tab active">Refusal Trend</a>
+        <a href="/consular-intelligence/" class="nav-tab">Consular Intel</a>
+        <a href="/passport-intelligence/" class="nav-tab">Passport Intel</a>
+        <a href="/access-control/" class="nav-tab">Access Control</a>
+        <a href="/access-submissions/" class="nav-tab">Submissions</a>
+        <a href="/dashboard-staff/#compliance" class="nav-tab">Compliance</a>
+      </nav>
+      <div class="header-search">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="search" placeholder="Search Entity, Embassy, or Case ID..." class="search-input">
+      </div>
+    </header>
+
+    <div class="live-bar">
+      <span class="live-label">Live Updates</span>
+      <div class="live-ticker">
+        <div class="live-ticker-track">
+          <span class="live-item"><span class="live-dot"></span> Global Refusal Rate 16.8% (+2.4% vs baseline)</span>
+          <span class="live-item"><span class="live-dot"></span> Lagos (LOS): Refusal spike detected</span>
+          <span class="live-item"><span class="live-dot"></span> Mumbai (BOM): Processing lead time -3 days</span>
+          <span class="live-item"><span class="live-dot"></span> Global Refusal Rate 16.8% (+2.4% vs baseline)</span>
+          <span class="live-item"><span class="live-dot"></span> Lagos (LOS): Refusal spike detected</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="/dashboard-staff/#global" class="sidebar-item" title="Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </a>
+          <a href="/visa-refusal-trend/" class="sidebar-item active" title="Refusal Trend">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </a>
+          <a href="/access-control/" class="sidebar-item" title="Access Control">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </a>
+          <a href="/access-submissions/" class="sidebar-item" title="Submissions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </a>
+          <a href="/ai-training/" class="sidebar-item" title="AI Training">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </a>
+          <a href="/api-config/" class="sidebar-item" title="API & Keys">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </a>
+          <a href="/api-docs/" target="_blank" rel="noopener" class="sidebar-item" title="API Docs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
+          </a>
+          <a href="/consular-intelligence/" class="sidebar-item" title="Consular Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+          <a href="/passport-intelligence/" class="sidebar-item" title="Passport Intel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18"/><circle cx="8" cy="13" r="1.5"/><path d="M12 12h6"/><path d="M12 15h4"/></svg>
+          </a>
+        </nav>
+        <a href="/dashboard-staff/#compliance" class="sidebar-item settings" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </a>
+        <a href="/login-access/" class="sidebar-item" title="Log out" id="logoutLink">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
+      </aside>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title-block">
+            <h1>Visa Refusal Global Trend</h1>
+            <p class="page-subtitle">Real-time global visa refusal rates and trends. Filter by passport type to analyze refusal patterns by issuing country.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-row">
+            <div class="filter-group">
+              <label class="filter-label">Passport Type</label>
+              <select id="filterPassport" class="filter-select">
+                <option value="">All Passports</option>
+                <optgroup label="High Volume">
+                  <option value="IN">India (IN)</option>
+                  <option value="CN">China (CN)</option>
+                  <option value="NG">Nigeria (NG)</option>
+                  <option value="PK">Pakistan (PK)</option>
+                  <option value="BD">Bangladesh (BD)</option>
+                </optgroup>
+                <optgroup label="G7 & EU">
+                  <option value="GB">United Kingdom (GB)</option>
+                  <option value="DE">Germany (DE)</option>
+                  <option value="FR">France (FR)</option>
+                  <option value="JP">Japan (JP)</option>
+                  <option value="CA">Canada (CA)</option>
+                </optgroup>
+                <optgroup label="Other">
+                  <option value="BR">Brazil (BR)</option>
+                  <option value="MX">Mexico (MX)</option>
+                  <option value="PH">Philippines (PH)</option>
+                  <option value="VN">Vietnam (VN)</option>
+                  <option value="ET">Ethiopia (ET)</option>
+                </optgroup>
+              </select>
+              <select id="filterVisaType" class="filter-select">
+                <option value="">All Visa Types</option>
+                <option value="B2">Tourism (B2)</option>
+                <option value="B1">Business (B1)</option>
+                <option value="F1">Student (F-1)</option>
+                <option value="H1B">H-1B</option>
+                <option value="L1">L-1</option>
+              </select>
+              <select id="filterPeriod" class="filter-select">
+                <option value="7d">Last 7 Days</option>
+                <option value="30d" selected>Last 30 Days</option>
+                <option value="90d">Last 90 Days</option>
+              </select>
+            </div>
+            <button type="button" id="btnApply" class="btn-apply">Apply Filters</button>
+            <button type="button" id="btnReset" class="btn-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <section class="panel kpi-card">
+            <div class="kpi-card-header">
+              <h3>Global Refusal Rate</h3>
+              <span class="kpi-badge" id="kpiRefusalBadge">vs 30d baseline</span>
+            </div>
+            <div class="kpi-card-value" id="kpiRefusalRate">16.8%</div>
+            <div class="kpi-card-change negative" id="kpiRefusalChange">+2.4%</div>
+            <div class="kpi-card-bar">
+              <div class="kpi-bar-fill" style="width: 84%"></div>
+            </div>
+            <p class="kpi-card-note">Vs. 30-day baseline (14.4%)</p>
+          </section>
+          <section class="panel kpi-card">
+            <div class="kpi-card-header">
+              <h3>Active Scans</h3>
+              <span class="kpi-badge live">LIVE</span>
+            </div>
+            <div class="kpi-card-value" id="kpiScans">42,891</div>
+            <p class="kpi-card-note">Monitoring 142 diplomatic posts</p>
+          </section>
+          <section class="panel kpi-card">
+            <div class="kpi-card-header">
+              <h3>Volatility Index</h3>
+              <span class="kpi-badge high">HIGH</span>
+            </div>
+            <div class="kpi-card-value" id="kpiVolatility">0.82</div>
+            <div class="kpi-card-bar">
+              <div class="kpi-bar-fill high" style="width: 82%"></div>
+            </div>
+            <p class="kpi-card-note">Systemic instability detected</p>
+          </section>
+          <section class="panel kpi-card alert-card">
+            <div class="kpi-card-header">
+              <h3>Neural Alerts</h3>
+              <span class="kpi-badge lightning"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            </div>
+            <div class="kpi-card-value" id="kpiAlerts">04</div>
+            <p class="kpi-card-note">Immediate intervention required</p>
+          </section>
+        </div>
+
+        <div class="trend-section two-col">
+          <section class="panel trend-table-panel">
+            <div class="panel-header">
+              <h2><svg class="panel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Refusal by Country</h2>
+              <button type="button" class="btn-download-data" id="btnDownload">DOWNLOAD DATA</button>
+            </div>
+            <div class="table-wrap">
+              <table class="trend-table clauses-table">
+                <thead>
+                  <tr>
+                    <th>COUNTRY</th>
+                    <th>REFUSAL RATE</th>
+                    <th>TREND</th>
+                    <th>CASES</th>
+                    <th>RISK</th>
+                  </tr>
+                </thead>
+                <tbody id="trendBody">
+                  <tr><td colspan="5">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel consular-volatility-panel">
+            <div class="panel-header">
+              <h2><svg class="panel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Consular Volatility</h2>
+            </div>
+            <ul class="volatility-list">
+              <li class="volatility-item">
+                <div class="vol-info">
+                  <span class="vol-post">MU Mumbai Post</span>
+                  <span class="vol-region">Region: ASIA-PACIFIC</span>
+                </div>
+                <div class="vol-stats">
+                  <span class="vol-value high">42% Vol.</span>
+                  <span class="vol-avg">(Avg. 12%)</span>
+                </div>
+              </li>
+              <li class="volatility-item">
+                <div class="vol-info">
+                  <span class="vol-post">LO London Post</span>
+                  <span class="vol-region">Region: EUROPE</span>
+                </div>
+                <div class="vol-stats">
+                  <span class="vol-value low">08% Vol.</span>
+                  <span class="vol-avg">(Avg. 09%)</span>
+                </div>
+              </li>
+              <li class="volatility-item">
+                <div class="vol-info">
+                  <span class="vol-post">LA Lagos Post</span>
+                  <span class="vol-region">Region: AFRICA</span>
+                </div>
+                <div class="vol-stats">
+                  <span class="vol-value high">64% Vol.</span>
+                  <span class="vol-avg">(Avg. 21%)</span>
+                </div>
+              </li>
+              <li class="volatility-item">
+                <div class="vol-info">
+                  <span class="vol-post">ME Mexico City</span>
+                  <span class="vol-region">Region: AMERICAS</span>
+                </div>
+                <div class="vol-stats">
+                  <span class="vol-value medium">19% Vol.</span>
+                  <span class="vol-avg">(Avg. 18%)</span>
+                </div>
+              </li>
+            </ul>
+            <button type="button" class="btn-expand-map">EXPAND MAP VIEW</button>
+          </section>
+        </div>
+
+        <div class="bottom-section two-col">
+          <section class="panel ai-pattern-panel">
+            <div class="panel-header">
+              <h2><svg class="panel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> AI Pattern Recognition</h2>
+            </div>
+            <div class="anomaly-alert">
+              <span class="anomaly-badge">ANOMALY DETECTED</span>
+              <span class="anomaly-timestamp">Timestamp: T-minus 42m.</span>
+            </div>
+            <p class="anomaly-desc">Recent 15% spike in refusals for single males under 30 in IT sector across G7 posts.</p>
+            <p class="anomaly-detail">Pattern indicates a correlated increase in "Lack of strong ties" (214b) specifically for remote-capable software engineers. AI predicts a system-wide contagion of this pattern within 72 hours.</p>
+            <div class="anomaly-actions">
+              <button type="button" class="btn-investigate">Investigate Cluster</button>
+              <button type="button" class="btn-dismiss">Dismiss Intelligence</button>
+            </div>
+          </section>
+          <section class="panel friction-map-panel">
+            <div class="panel-header">
+              <h2><svg class="panel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Global Friction Map</h2>
+              <span class="live-telemetry"><span class="live-dot"></span> LIVE TELEMETRY</span>
+            </div>
+            <div class="map-placeholder">
+              <div class="map-simplified">
+                <div class="map-region asia"></div>
+                <div class="map-region africa"></div>
+                <div class="map-region americas"></div>
+                <div class="map-region europe"></div>
+              </div>
+              <p class="map-focus">Lagos–Mumbai Corridor</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/shared/float-chat.js"></script>
+  <script src="/shared/live-updates.js"></script>
+  <script src="/shared/admin-nav.js"></script>
+  <script src="/visa-refusal-trend/script.js"></script>
+</body>
+</html>

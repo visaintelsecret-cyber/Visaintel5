@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Access Terminal — Visaintel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/access-cust/styles.css">
+</head>
+<body>
+  <div class="access-cust">
+    <!-- Subtle dotted grid background -->
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="layout">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-main">
+          <div class="brand">
+            <h1 class="brand-name">Visaintel</h1>
+            <p class="brand-tagline">Secure Access Terminal</p>
+          </div>
+        </div>
+        <p class="header-subtitle">SOVEREIGN INTELLIGENCE // AUTH_V4.0</p>
+      </header>
+
+      <!-- Main Card -->
+      <main class="card">
+        <!-- Device Integrity -->
+        <div class="integrity-pill">
+          <span class="integrity-label">FINGERPRINT</span>
+          <span class="integrity-label">DEVICE INTEGRITY VERIFIED</span>
+          <span class="integrity-dot" aria-hidden="true"></span>
+        </div>
+
+        <!-- Token Input -->
+        <div class="form-group">
+          <label for="tokenInput" class="form-label">Unique Access Token</label>
+          <div class="input-wrap">
+            <input
+              id="tokenInput"
+              type="password"
+              class="form-input"
+              placeholder="••••-••••-••••-••••"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" class="toggle-visibility" aria-label="Show token" title="Show token">
+              <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+          <p id="tokenError" class="form-error" role="alert" hidden></p>
+        </div>
+
+        <!-- Session Expiry Countdown -->
+        <div class="countdown-section">
+          <h4 class="countdown-label">Session Expiry Countdown</h4>
+          <div class="countdown-blocks">
+            <div class="countdown-block">
+              <span id="countHours" class="countdown-value">00</span>
+              <span class="countdown-unit">Hours</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-block">
+              <span id="countMinutes" class="countdown-value">00</span>
+              <span class="countdown-unit">Minutes</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-block">
+              <span id="countSeconds" class="countdown-value countdown-seconds">00</span>
+              <span class="countdown-unit">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Initialize Session Button -->
+        <button type="button" id="btnInit" class="btn-init">
+          <span>Initialize Session</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-row">
+          <div>
+            <span class="footer-label">Session ID</span>
+            <span id="sessionId" class="footer-value">—</span>
+          </div>
+          <div>
+            <span class="footer-label">Node Location</span>
+            <span id="nodeLocation" class="footer-value">EU-CENTRAL-1</span>
+          </div>
+        </div>
+        <p class="footer-disclaimer">
+          Institutional access only. All activities are monitored and logged under international intelligence protocols. Unauthorized access attempts will trigger immediate IP isolation.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/access-cust/script.js"></script>
+</body>
+</html>

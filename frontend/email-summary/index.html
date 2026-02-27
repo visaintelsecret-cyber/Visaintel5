@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Summary Preview — Visaintel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/float-chat.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #0f172a; min-height: 100vh; }
+    .toolbar {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .toolbar h1 { font-size: 1rem; font-weight: 700; }
+    .toolbar a, .toolbar .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #eab308;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .toolbar a:hover, .toolbar .back:hover { background: #ca9a04; }
+    .toolbar-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .sample-toggle { display: flex; align-items: center; gap: 0.25rem; }
+    .toggle-label { font-size: 0.75rem; font-weight: 600; color: #64748b; margin-right: 0.25rem; }
+    .toggle-btn {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #64748b;
+    }
+    .toggle-btn:hover { background: #f8fafc; color: #0f172a; }
+    .toggle-btn.active { background: #eab308; color: #0f172a; border-color: #eab308; }
+    .preview-wrap {
+      margin: 1.5rem auto;
+      max-width: 720px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(15,23,42,0.08);
+      overflow: hidden;
+    }
+    .preview-inner {
+      padding: 1rem;
+      min-height: 400px;
+    }
+    .preview-inner iframe {
+      width: 100%;
+      min-height: 600px;
+      border: none;
+    }
+    .loading, .error {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #64748b;
+    }
+    .error { color: #dc2626; }
+    .no-case {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #64748b;
+    }
+    .no-case a { color: #eab308; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Email Summary Preview</h1>
+    <div class="toolbar-actions">
+      <div class="sample-toggle" id="sampleToggle" hidden>
+        <span class="toggle-label">Sample:</span>
+        <button type="button" class="toggle-btn active" data-determination="approved">Approved</button>
+        <button type="button" class="toggle-btn" data-determination="refused">Refused</button>
+      </div>
+      <a href="/report-case/" id="backLink">← Back to Report</a>
+    </div>
+  </div>
+  <div class="preview-wrap">
+    <div class="preview-inner" id="previewInner">
+      <div class="loading" id="loading">Loading email preview…</div>
+      <div class="error" id="error" hidden></div>
+    </div>
+  </div>
+  <script src="/shared/float-chat.js"></script>
+  <script src="/email-summary/script.js"></script>
+</body>
+</html>
